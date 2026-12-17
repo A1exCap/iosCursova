@@ -3,7 +3,7 @@ import Foundation
 /// Конфігурація налаштувань Google Books API
 enum BookAPIConfig {
     static let baseURL = "https://www.googleapis.com/books/v1/volumes"
-    static let defaultAPIKey = ""
+    static let defaultAPIKey = "AIzaSyAzGWmB7GSWU-WabZ3VmPHVKXhq_OksngM"
     private static let apiKeyStorageKey = "google_books_api_key"
 
     /// Ключ Google Books API (використовує збережений у налаштуваннях або `defaultAPIKey`)
