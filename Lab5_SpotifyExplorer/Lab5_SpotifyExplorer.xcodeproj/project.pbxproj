@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		CD19DAA172DAF079590CF790 /* Lab5_SpotifyExplorerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE71B6683223CB3A0626599B /* Lab5_SpotifyExplorerApp.swift */; };
 		DCFA920BBD4DAA9BEFF9DBB4 /* SpotifyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04A31EB2F81E842F61E2FAD3 /* SpotifyModels.swift */; };
-		D50B28EB404A3A81BA8D715C /* MockSpotifyData.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6D49FAF35D36FB300351D0E /* MockSpotifyData.swift */; };
 		C52C22EBD33CA8652BD35F13 /* SpotifyAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5DFE44692FF459C40BB47E2 /* SpotifyAPIService.swift */; };
 		590FB8FEDAA615696F49B559 /* SpotifyAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB7A0FAB474E2F304D676423 /* SpotifyAuthService.swift */; };
 		9324FB91A1588C80D8148081 /* SpotifyConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61F338FA8574003A664EF8F /* SpotifyConfig.swift */; };
@@ -27,7 +26,6 @@
 /* Begin PBXFileReference section */
 		FE71B6683223CB3A0626599B /* Lab5_SpotifyExplorerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Lab5_SpotifyExplorerApp.swift"; sourceTree = "<group>"; };
 		04A31EB2F81E842F61E2FAD3 /* SpotifyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyModels.swift"; sourceTree = "<group>"; };
-		E6D49FAF35D36FB300351D0E /* MockSpotifyData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MockSpotifyData.swift"; sourceTree = "<group>"; };
 		A5DFE44692FF459C40BB47E2 /* SpotifyAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyAPIService.swift"; sourceTree = "<group>"; };
 		DB7A0FAB474E2F304D676423 /* SpotifyAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyAuthService.swift"; sourceTree = "<group>"; };
 		A61F338FA8574003A664EF8F /* SpotifyConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyConfig.swift"; sourceTree = "<group>"; };
@@ -94,7 +92,6 @@
 		B54B40C86C07CC47B98BFE9E /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				E6D49FAF35D36FB300351D0E /* MockSpotifyData.swift */,
 				A5DFE44692FF459C40BB47E2 /* SpotifyAPIService.swift */,
 				DB7A0FAB474E2F304D676423 /* SpotifyAuthService.swift */,
 				A61F338FA8574003A664EF8F /* SpotifyConfig.swift */,
@@ -196,7 +193,6 @@
 			files = (
 				CD19DAA172DAF079590CF790 /* Lab5_SpotifyExplorerApp.swift in Sources */,
 				DCFA920BBD4DAA9BEFF9DBB4 /* SpotifyModels.swift in Sources */,
-				D50B28EB404A3A81BA8D715C /* MockSpotifyData.swift in Sources */,
 				C52C22EBD33CA8652BD35F13 /* SpotifyAPIService.swift in Sources */,
 				590FB8FEDAA615696F49B559 /* SpotifyAuthService.swift in Sources */,
 				9324FB91A1588C80D8148081 /* SpotifyConfig.swift in Sources */,
@@ -221,7 +217,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				ENABLE_TESTABILITY = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
@@ -236,7 +232,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_VERSION = 5.0;

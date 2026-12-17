@@ -1,14 +1,13 @@
 import SwiftUI
+import UIKit
 
 /// Головний екран профілю розробника (Лабораторна робота №4).
 /// Використовує декларативний підхід SwiftUI, стеки (`ZStack`, `VStack`, `HStack`),
-/// `Spacer`, а також обов'язкові компоненти (`Image`, `Text`, `TextField`) з багатим набором модифікаторів.
+/// `Spacer`, а також обов'язкові компоненти (`Image`, `Text`, `TextField`) із модифікаторами.
 struct ContentView: View {
-    // Дані профілю та допоміжний форматувальник
     private let profile = DeveloperProfile.current
     private var formatter: ProfileFormatter { ProfileFormatter(profile: profile) }
 
-    // Мінімальний стан (@State) потрібен виключно для прив'язки полів введення TextField
     @State private var visitorName: String = ""
     @State private var visitorContact: String = ""
     @State private var messageText: String = ""
@@ -16,84 +15,71 @@ struct ContentView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 20) {
-                // 1. Верхній блок-шапка з ZStack, фоновими ефектами, аватаром та бейджем
+            VStack(spacing: 18) {
                 headerSection
-
-                // 2. Блок із персональною інформацією (VStack, HStack, Spacer, alignmentGuide)
                 personalInfoSection
-
-                // 3. Блок "Про мене" та контакти (демонстрація опціональних значень)
                 aboutAndContactsSection
-
-                // 4. Секція технічних навичок (HStack, прогрес-бари, модифікатори стилю)
                 skillsSection
-
-                // 5. Інтерактивна форма зворотного зв'язку з обов'язковими TextField
                 contactFormSection
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 32)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color(uiColor: .systemGroupedBackground))
     }
 
     // MARK: - 1. Шапка профілю (ZStack + Visual Effects + Transform)
 
     private var headerSection: some View {
         ZStack(alignment: .bottom) {
-            // Фонова декоративна картка з градієнтом, розмиттям (blur) та поверненою іконкою (rotationEffect)
             ZStack {
                 LinearGradient(
-                    colors: [Color.indigo, Color.blue, Color.cyan.opacity(0.85)],
+                    colors: [Color.blue.opacity(0.85), Color.indigo.opacity(0.9)],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
 
-                // Декоративний символ на задньому плані (демонстрація rotationEffect, opacity, blur, offset)
                 Image(systemName: "swift")
-                    .font(.system(size: 110))
+                    .font(.system(size: 100))
                     .foregroundColor(.white)
-                    .opacity(0.18)
-                    .rotationEffect(.degrees(-18))
-                    .blur(radius: 1.5)
-                    .offset(x: 95, y: -15)
+                    .opacity(0.16)
+                    .rotationEffect(.degrees(-15))
+                    .blur(radius: 1.2)
+                    .offset(x: 95, y: -12)
 
                 Image(systemName: "chevron.left.forwardslash.chevron.right")
-                    .font(.system(size: 64, weight: .bold))
+                    .font(.system(size: 56, weight: .bold))
                     .foregroundColor(.white)
                     .opacity(0.14)
-                    .rotationEffect(.degrees(12))
-                    .offset(x: -105, y: 18)
+                    .rotationEffect(.degrees(10))
+                    .offset(x: -100, y: 16)
             }
-            .frame(height: 165)
-            .clipShape(RoundedRectangle(cornerRadius: 24))
-            .shadow(color: Color.blue.opacity(0.28), radius: 12, x: 0, y: 6)
-            .padding(.bottom, 48) // Резервуємо місце під виступ аватара знизу
+            .frame(height: 150)
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .shadow(color: Color.black.opacity(0.12), radius: 8, x: 0, y: 4)
+            .padding(.bottom, 46)
 
-            // Центральний аватар з накладеним індикатором статусу (вкладений ZStack)
             ZStack(alignment: .bottomTrailing) {
                 Circle()
-                    .fill(Color(.systemBackground))
-                    .frame(width: 108, height: 108)
-                    .shadow(color: Color.black.opacity(0.15), radius: 8, x: 0, y: 4)
+                    .fill(Color(uiColor: .systemBackground))
+                    .frame(width: 104, height: 104)
+                    .shadow(color: Color.black.opacity(0.12), radius: 6, x: 0, y: 3)
 
                 Image(systemName: "person.crop.circle.fill")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 98, height: 98)
-                    .foregroundStyle(.indigo, Color(.systemGray5))
-                    .scaleEffect(1.02) // Легке масштабування через scaleEffect
+                    .frame(width: 94, height: 94)
+                    .foregroundStyle(.blue, Color(uiColor: .systemGray5))
+                    .scaleEffect(1.02)
 
-                // Зелений статус-бейдж у правому нижньому куті аватара
                 ZStack {
                     Circle()
-                        .fill(Color(.systemBackground))
-                        .frame(width: 28, height: 28)
+                        .fill(Color(uiColor: .systemBackground))
+                        .frame(width: 26, height: 26)
 
                     Circle()
                         .fill(Color.green)
-                        .frame(width: 20, height: 20)
+                        .frame(width: 18, height: 18)
                 }
                 .offset(x: -2, y: -2)
             }
@@ -105,7 +91,6 @@ struct ContentView: View {
 
     private var personalInfoSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            // Заголовок з ім'ям та бейджем досвіду через HStack і Spacer
             HStack(alignment: .center) {
                 Text(profile.fullName)
                     .font(.title2)
@@ -120,18 +105,16 @@ struct ContentView: View {
                     .foregroundColor(.white)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(Color.indigo)
+                    .background(Color.blue)
                     .clipShape(Capsule())
             }
 
-            // Спеціалізація з точним зміщенням alignmentGuide (демонстрація з методички)
             Text(profile.specialization)
                 .font(.subheadline)
                 .fontWeight(.medium)
-                .foregroundColor(.blue)
-                .alignmentGuide(.leading) { _ in -2 }
+                .foregroundColor(.secondary)
+                .alignmentGuide(.leading) { _ in 0 }
 
-            // Рядок із локацією та групою в HStack
             HStack(spacing: 14) {
                 Label(profile.city, systemImage: "mappin.and.ellipse")
                     .font(.footnote)
@@ -145,11 +128,10 @@ struct ContentView: View {
             }
             .padding(.top, 2)
 
-            // Статус у вигляді плашки
             HStack(spacing: 8) {
-                Image(systemName: "sparkles")
-                    .foregroundColor(.green)
-                    .font(.caption)
+                Circle()
+                    .fill(Color.green)
+                    .frame(width: 8, height: 8)
 
                 Text(profile.status.rawValue)
                     .font(.caption)
@@ -159,36 +141,27 @@ struct ContentView: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .background(Color.green.opacity(0.12))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .clipShape(RoundedRectangle(cornerRadius: 8))
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 18))
-        .shadow(color: Color.black.opacity(0.05), radius: 6, x: 0, y: 2)
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 
     // MARK: - 3. Секція "Про мене" та Контакти
 
     private var aboutAndContactsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Image(systemName: "person.text.rectangle")
-                    .foregroundColor(.indigo)
-                    .font(.headline)
-                Text("Про мене")
-                    .font(.headline)
-                    .fontWeight(.semibold)
-                Spacer()
-            }
+            Text("Про мене")
+                .font(.headline)
 
             Text(profile.bio)
                 .font(.body)
                 .foregroundColor(.secondary)
-                .lineSpacing(4)
+                .lineSpacing(3)
 
             Divider()
 
-            // Контактні дані (обробка опціональних String? значень)
             VStack(spacing: 8) {
                 contactRow(
                     icon: "building.columns",
@@ -208,17 +181,15 @@ struct ContentView: View {
                 contactRow(
                     icon: "globe",
                     title: "Вебсайт",
-                    value: formatter.formattedContact(handle: profile.websiteURL, fallback: "У розробці")
+                    value: formatter.formattedContact(handle: profile.websiteURL, fallback: "Не вказано")
                 )
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 18))
-        .shadow(color: Color.black.opacity(0.05), radius: 6, x: 0, y: 2)
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 
-    /// Допоміжний компонент рядка контакту (HStack + Spacer + модифікатори тексту)
     private func contactRow(icon: String, title: String, value: String) -> some View {
         HStack(spacing: 10) {
             Image(systemName: icon)
@@ -244,12 +215,8 @@ struct ContentView: View {
     private var skillsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Image(systemName: "cpu")
-                    .foregroundColor(.purple)
-                    .font(.headline)
                 Text("Ключові навички")
                     .font(.headline)
-                    .fontWeight(.semibold)
                 Spacer()
                 Text("\(profile.skills.count) технологій")
                     .font(.caption)
@@ -272,123 +239,103 @@ struct ContentView: View {
 
                         Text("\(skill.proficiencyPercent)%")
                             .font(.caption)
-                            .fontWeight(.bold)
-                            .foregroundColor(skill.category.badgeColor)
+                            .fontWeight(.semibold)
+                            .foregroundColor(.secondary)
                     }
 
-                    // Декларативна шкала прогресу за допомогою ZStack та фігур Capsule
                     ZStack(alignment: .leading) {
                         Capsule()
-                            .fill(Color(.systemGray5))
+                            .fill(Color(uiColor: .systemGray5))
                             .frame(height: 8)
 
                         Capsule()
                             .fill(skill.category.badgeColor)
-                            .frame(width: CGFloat(skill.proficiencyPercent) * 2.5, height: 8)
+                            .frame(width: CGFloat(skill.proficiencyPercent) * 2.4, height: 8)
                             .opacity(0.85)
                     }
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, 3)
             }
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 18))
-        .shadow(color: Color.black.opacity(0.05), radius: 6, x: 0, y: 2)
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 
     // MARK: - 5. Форма зворотного зв'язку (TextField + Button + Модифікатори)
 
     private var contactFormSection: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Image(systemName: "envelope.badge.fill")
-                    .foregroundColor(.blue)
-                    .font(.headline)
-                Text("Зв'язатися зі мною")
-                    .font(.headline)
-                    .fontWeight(.semibold)
-                Spacer()
-            }
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Зв'язатися зі мною")
+                .font(.headline)
 
-            // Поле 1: Ім'я відвідувача
             VStack(alignment: .leading, spacing: 4) {
                 Text("Ваше ім'я")
                     .font(.caption)
-                    .fontWeight(.semibold)
                     .foregroundColor(.secondary)
 
-                TextField("Наприклад, Марія", text: $visitorName)
-                    .padding(12)
-                    .background(Color(.systemBackground))
+                TextField("Введіть ім'я", text: $visitorName)
+                    .padding(11)
+                    .background(Color(uiColor: .systemBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(
                         RoundedRectangle(cornerRadius: 10)
-                            .stroke(Color(.systemGray4), lineWidth: 1)
+                            .stroke(Color(uiColor: .systemGray4), lineWidth: 1)
                     )
             }
 
-            // Поле 2: Контакт для відповіді
             VStack(alignment: .leading, spacing: 4) {
                 Text("Email або Telegram")
                     .font(.caption)
-                    .fontWeight(.semibold)
                     .foregroundColor(.secondary)
 
                 TextField("name@example.com", text: $visitorContact)
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
-                    .padding(12)
-                    .background(Color(.systemBackground))
+                    .autocorrectionDisabled()
+                    .padding(11)
+                    .background(Color(uiColor: .systemBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(
                         RoundedRectangle(cornerRadius: 10)
-                            .stroke(Color(.systemGray4), lineWidth: 1)
+                            .stroke(Color(uiColor: .systemGray4), lineWidth: 1)
                     )
             }
 
-            // Поле 3: Повідомлення
             VStack(alignment: .leading, spacing: 4) {
                 Text("Повідомлення")
                     .font(.caption)
-                    .fontWeight(.semibold)
                     .foregroundColor(.secondary)
 
-                TextField("Напишіть запитання або пропозицію...", text: $messageText)
-                    .padding(12)
-                    .background(Color(.systemBackground))
+                TextField("Текст повідомлення...", text: $messageText)
+                    .padding(11)
+                    .background(Color(uiColor: .systemBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(
                         RoundedRectangle(cornerRadius: 10)
-                            .stroke(Color(.systemGray4), lineWidth: 1)
+                            .stroke(Color(uiColor: .systemGray4), lineWidth: 1)
                     )
             }
 
-            // Прев'ю введеного тексту
             Text(formatter.buildGreetingPreview(visitorName: visitorName, message: messageText))
                 .font(.footnote)
                 .foregroundColor(.secondary)
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.blue.opacity(0.08))
+                .background(Color(uiColor: .tertiarySystemFill))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
 
-            // Кнопки дій в HStack
             HStack(spacing: 12) {
                 Button {
                     isSentBannerVisible = !visitorName.trimmingCharacters(in: .whitespaces).isEmpty
                 } label: {
-                    HStack {
-                        Image(systemName: "paperplane.fill")
-                        Text("Надіслати")
-                            .fontWeight(.semibold)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .foregroundColor(.white)
-                    .background(Color.blue)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .shadow(color: Color.blue.opacity(0.3), radius: 5, x: 0, y: 3)
+                    Text("Надіслати")
+                        .fontWeight(.semibold)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .foregroundColor(.white)
+                        .background(Color.blue)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
                 }
 
                 Button {
@@ -403,28 +350,27 @@ struct ContentView: View {
                         .padding(.vertical, 12)
                         .foregroundColor(.red)
                         .background(Color.red.opacity(0.1))
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
                 }
             }
 
-            // Приклад використання .opacity(...) / .hidden() для візуального статусу відправки
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundColor(.green)
-                Text("Дякую! Ваше повідомлення сформовано.")
+                Text("Повідомлення сформовано.")
                     .font(.footnote)
-                    .fontWeight(.medium)
                     .foregroundColor(.green)
             }
             .opacity(isSentBannerVisible ? 1.0 : 0.0)
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 18))
-        .shadow(color: Color.black.opacity(0.05), radius: 6, x: 0, y: 2)
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 }
 
-#Preview {
-    ContentView()
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
 }

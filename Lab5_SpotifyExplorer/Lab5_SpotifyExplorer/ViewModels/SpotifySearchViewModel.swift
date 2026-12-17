@@ -1,15 +1,10 @@
 import Foundation
 
 /// ViewModel у патерні MVVM для управління пошуком та відображенням музичного контенту Spotify.
-/// Протокол `ObservableObject` та `@Published` автоматично повідомляють SwiftUI про зміну даних.
-/// Атрибут `@MainActor` гарантує, що всі оновлення UI-стану відбуваються в головному потоці.
-@MainActor
 final class SpotifySearchViewModel: ObservableObject {
-    // Вхідні дані від користувача
     @Published var searchQuery: String = "Daft Punk"
     @Published var selectedFilter: SpotifySearchFilter = .all
 
-    // Стан інтерфейсу та результати з API
     @Published private(set) var tracks: [SpotifyTrack] = []
     @Published private(set) var albums: [SpotifyAlbum] = []
     @Published private(set) var artists: [SpotifyArtist] = []
@@ -17,10 +12,10 @@ final class SpotifySearchViewModel: ObservableObject {
 
     @Published private(set) var isLoading: Bool = false
     @Published private(set) var errorMessage: String?
-    @Published var isDemoMode: Bool = SpotifyConfig.isDemoModeEnabled
 
     private let apiService: SpotifyAPIServiceProtocol
     private var hasPerformedInitialLoad = false
+    private var activeSearchToken = UUID()
 
     init(apiService: SpotifyAPIServiceProtocol = SpotifyAPIService()) {
         self.apiService = apiService
@@ -30,6 +25,7 @@ final class SpotifySearchViewModel: ObservableObject {
         tracks.isEmpty && albums.isEmpty && artists.isEmpty && playlists.isEmpty
     }
 
+    @MainActor
     func loadInitialIfNeeded() async {
         guard !hasPerformedInitialLoad else { return }
         hasPerformedInitialLoad = true
@@ -37,10 +33,13 @@ final class SpotifySearchViewModel: ObservableObject {
     }
 
     /// Виконує пошук через Data Layer і трансформує результати для View
+    @MainActor
     func performSearch() async {
-        isDemoMode = SpotifyConfig.isDemoModeEnabled
         let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-        let effectiveQuery = query.isEmpty ? "popular" : query
+        let effectiveQuery = query.isEmpty ? "Daft Punk" : query
+
+        let requestToken = UUID()
+        activeSearchToken = requestToken
 
         isLoading = true
         errorMessage = nil
@@ -51,18 +50,24 @@ final class SpotifySearchViewModel: ObservableObject {
                 filter: selectedFilter,
                 limit: 10
             )
+            guard activeSearchToken == requestToken else { return }
+
             tracks = response.tracks?.validItems ?? []
             albums = response.albums?.validItems ?? []
             artists = response.artists?.validItems ?? []
             playlists = response.playlists?.validItems ?? []
         } catch {
+            guard activeSearchToken == requestToken else { return }
             errorMessage = error.localizedDescription
         }
 
-        isLoading = false
+        if activeSearchToken == requestToken {
+            isLoading = false
+        }
     }
 
     /// Завантаження треків вибраного альбому для детального екрану
+    @MainActor
     func loadAlbumTracks(albumID: String) async -> [SpotifySimplifiedTrack] {
         do {
             return try await apiService.fetchAlbumTracks(albumID: albumID)
@@ -73,6 +78,7 @@ final class SpotifySearchViewModel: ObservableObject {
     }
 
     /// Завантаження релізів вибраного виконавця для детального екрану
+    @MainActor
     func loadArtistAlbums(artistID: String) async -> [SpotifyAlbum] {
         do {
             return try await apiService.fetchArtistAlbums(artistID: artistID)
@@ -82,8 +88,9 @@ final class SpotifySearchViewModel: ObservableObject {
         }
     }
 
-    func refreshModeAfterSettingsChange() async {
-        isDemoMode = SpotifyConfig.isDemoModeEnabled
+    @MainActor
+    func refreshAfterSettingsChange() async {
+        apiService.resetAuthToken()
         await performSearch()
     }
 }

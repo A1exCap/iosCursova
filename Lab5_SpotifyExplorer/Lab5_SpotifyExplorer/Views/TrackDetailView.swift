@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Детальний екран треку
 struct TrackDetailView: View {
@@ -6,23 +7,22 @@ struct TrackDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 20) {
+            VStack(spacing: 18) {
                 SpotifyArtworkView(
                     url: track.coverURL,
                     systemPlaceholder: "music.note",
-                    size: 220,
-                    cornerRadius: 18,
-                    accentColor: .green
+                    size: 200,
+                    cornerRadius: 14
                 )
-                .shadow(color: .black.opacity(0.2), radius: 12, x: 0, y: 6)
+                .shadow(color: .black.opacity(0.14), radius: 8, x: 0, y: 4)
 
                 VStack(spacing: 6) {
                     Text(track.name)
-                        .font(.title2.bold())
+                        .font(.title3.bold())
                         .multilineTextAlignment(.center)
 
                     Text(track.artistsDisplay)
-                        .font(.headline)
+                        .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
 
@@ -33,30 +33,30 @@ struct TrackDetailView: View {
                         infoRow(title: "Дата релізу", value: releaseDate)
                     }
                     if let popularity = track.popularity {
-                        infoRow(title: "Популярність у Spotify", value: "\(popularity) / 100")
+                        infoRow(title: "Популярність", value: "\(popularity) / 100")
                     }
                     infoRow(title: "Explicit (18+)", value: (track.explicit ?? false) ? "Так" : "Ні")
                 }
-                .padding()
-                .background(Color(.secondarySystemGroupedBackground))
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .padding(16)
+                .background(Color(uiColor: .secondarySystemGroupedBackground))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
 
                 if let url = track.externalUrls?.openURL {
                     Link(destination: url) {
-                        Label("Відкрити у Spotify", systemImage: "arrow.up.right.square.fill")
-                            .font(.headline)
+                        Label("Відкрити у Spotify", systemImage: "arrow.up.right.square")
+                            .font(.subheadline.weight(.semibold))
                             .frame(maxWidth: .infinity)
-                            .padding()
+                            .padding(.vertical, 13)
                             .background(Color.green)
                             .foregroundColor(.white)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
                     }
                 }
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
-        .navigationTitle("Деталі треку")
+        .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle("Про трек")
         .navigationBarTitleDisplayMode(.inline)
     }
 

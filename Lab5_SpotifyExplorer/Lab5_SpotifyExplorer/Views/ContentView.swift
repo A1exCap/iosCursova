@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Головний екран каталогу музики Spotify (Лабораторна робота №5).
 /// Реалізує View-шар у патерні MVVM: підписується на `SpotifySearchViewModel` через `@StateObject`.
@@ -6,14 +7,20 @@ struct ContentView: View {
     @StateObject private var viewModel = SpotifySearchViewModel()
     @State private var isSettingsPresented = false
 
+    private var filterBinding: Binding<SpotifySearchFilter> {
+        Binding(
+            get: { viewModel.selectedFilter },
+            set: { newValue in
+                viewModel.selectedFilter = newValue
+                Task { await viewModel.performSearch() }
+            }
+        )
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // Банер поточного режиму (Live Spotify API або Demo JSON)
-                modeBanner
-
-                // Перемикач категорій (Усі / Треки / Альбоми / Виконавці / Плейлисти)
-                Picker("Категорія", selection: $viewModel.selectedFilter) {
+                Picker("Категорія", selection: filterBinding) {
                     ForEach(SpotifySearchFilter.allCases) { filter in
                         Text(filter.rawValue).tag(filter)
                     }
@@ -21,11 +28,7 @@ struct ContentView: View {
                 .pickerStyle(.segmented)
                 .padding(.horizontal)
                 .padding(.vertical, 8)
-                .onChange(of: viewModel.selectedFilter) { _, _ in
-                    Task { await viewModel.performSearch() }
-                }
 
-                // Основний контент
                 contentBody
             }
             .navigationTitle("Spotify Explorer")
@@ -38,7 +41,7 @@ struct ContentView: View {
                 Task { await viewModel.performSearch() }
             }
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         isSettingsPresented = true
                     } label: {
@@ -48,7 +51,7 @@ struct ContentView: View {
             }
             .sheet(isPresented: $isSettingsPresented) {
                 SettingsView {
-                    Task { await viewModel.refreshModeAfterSettingsChange() }
+                    Task { await viewModel.refreshAfterSettingsChange() }
                 }
             }
             .task {
@@ -57,33 +60,7 @@ struct ContentView: View {
         }
     }
 
-    // MARK: - Допоміжні View-блоки
-
-    private var modeBanner: some View {
-        HStack(spacing: 8) {
-            Circle()
-                .fill(viewModel.isDemoMode ? Color.orange : Color.green)
-                .frame(width: 8, height: 8)
-
-            Text(
-                viewModel.isDemoMode
-                ? "Demo-режим (тестові Spotify JSON дані)"
-                : "Підключено до Live Spotify Web API"
-            )
-            .font(.caption)
-            .foregroundColor(.secondary)
-
-            Spacer()
-
-            Button("Ключі API") {
-                isSettingsPresented = true
-            }
-            .font(.caption.bold())
-        }
-        .padding(.horizontal)
-        .padding(.vertical, 6)
-        .background(Color(.secondarySystemBackground))
-    }
+    // MARK: - Основний контент
 
     @ViewBuilder
     private var contentBody: some View {
@@ -95,30 +72,36 @@ struct ContentView: View {
         } else if let errorMessage = viewModel.errorMessage {
             Spacer()
             VStack(spacing: 12) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .font(.largeTitle)
-                    .foregroundColor(.orange)
+                Image(systemName: "exclamationmark.triangle")
+                    .font(.system(size: 38))
+                    .foregroundColor(.secondary)
                 Text("Не вдалося виконати запит")
                     .font(.headline)
                 Text(errorMessage)
                     .font(.footnote)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal)
+                    .padding(.horizontal, 24)
                 Button("Повторити") {
                     Task { await viewModel.performSearch() }
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(.green)
             }
             Spacer()
         } else if viewModel.isResultsEmpty {
             Spacer()
-            ContentUnavailableView(
-                "Нічого не знайдено",
-                systemImage: "music.note.list",
-                description: Text("Спробуйте інший запит, наприклад: Daft Punk, Weeknd або Океан Ельзи.")
-            )
+            VStack(spacing: 10) {
+                Image(systemName: "music.note.list")
+                    .font(.system(size: 38))
+                    .foregroundColor(.secondary)
+                Text("Нічого не знайдено")
+                    .font(.headline)
+                Text("Спробуйте інший запит, наприклад: Daft Punk, Weeknd або Океан Ельзи.")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 28)
+            }
             Spacer()
         } else {
             List {
@@ -180,8 +163,7 @@ struct ContentView: View {
             SpotifyArtworkView(
                 url: track.coverURL,
                 systemPlaceholder: "music.note",
-                size: 52,
-                accentColor: .green
+                size: 50
             )
 
             VStack(alignment: .leading, spacing: 4) {
@@ -194,7 +176,7 @@ struct ContentView: View {
                             .font(.caption2.bold())
                             .padding(.horizontal, 4)
                             .padding(.vertical, 1)
-                            .background(Color(.systemGray4))
+                            .background(Color(uiColor: .systemGray4))
                             .clipShape(RoundedRectangle(cornerRadius: 3))
                     }
                 }
@@ -217,9 +199,8 @@ struct ContentView: View {
         HStack(spacing: 12) {
             SpotifyArtworkView(
                 url: album.coverURL,
-                systemPlaceholder: "square.stack.fill",
-                size: 52,
-                accentColor: .indigo
+                systemPlaceholder: "square.stack",
+                size: 50
             )
 
             VStack(alignment: .leading, spacing: 4) {
@@ -231,7 +212,7 @@ struct ContentView: View {
                     .foregroundColor(.secondary)
                     .lineLimit(1)
                 if let releaseDate = album.releaseDate {
-                    Text("Реліз: \(releaseDate)")
+                    Text(releaseDate)
                         .font(.caption2)
                         .foregroundColor(.secondary)
                 }
@@ -245,9 +226,8 @@ struct ContentView: View {
             SpotifyArtworkView(
                 url: artist.coverURL,
                 systemPlaceholder: "music.mic",
-                size: 52,
-                cornerRadius: 26,
-                accentColor: .purple
+                size: 50,
+                cornerRadius: 25
             )
 
             VStack(alignment: .leading, spacing: 4) {
@@ -263,8 +243,8 @@ struct ContentView: View {
 
             if let popularity = artist.popularity {
                 Text("\(popularity)%")
-                    .font(.caption.bold())
-                    .foregroundColor(.green)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
             }
         }
         .padding(.vertical, 2)
@@ -275,8 +255,7 @@ struct ContentView: View {
             SpotifyArtworkView(
                 url: playlist.coverURL,
                 systemPlaceholder: "music.note.list",
-                size: 52,
-                accentColor: .teal
+                size: 50
             )
 
             VStack(alignment: .leading, spacing: 4) {
@@ -289,7 +268,7 @@ struct ContentView: View {
                 if let total = playlist.tracks?.total {
                     Text("\(total) треків")
                         .font(.caption2)
-                        .foregroundColor(.teal)
+                        .foregroundColor(.secondary)
                 }
             }
         }
@@ -297,6 +276,8 @@ struct ContentView: View {
     }
 }
 
-#Preview {
-    ContentView()
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
 }

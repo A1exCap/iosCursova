@@ -1,7 +1,6 @@
 import Foundation
 
 /// Типізовані помилки мережевого шару для роботи зі Spotify Web API.
-/// Реалізує протокол `LocalizedError` для надання зрозумілого опису помилки користувачеві.
 enum SpotifyError: LocalizedError {
     case invalidURL
     case missingCredentials
@@ -15,13 +14,13 @@ enum SpotifyError: LocalizedError {
         case .invalidURL:
             return "Некоректна URL-адреса запиту до Spotify API."
         case .missingCredentials:
-            return "Не вказано Spotify Client ID або Client Secret. Відкрийте Налаштування або увімкніть Demo-режим."
+            return "Не вказано Spotify Client ID або Client Secret у налаштуваннях."
         case .authenticationFailed(let statusCode, let details):
             return "Помилка OAuth 2.0 авторизації (HTTP \(statusCode)): \(details)"
         case .httpError(let statusCode, let message):
             return "Помилка сервера Spotify (HTTP \(statusCode)): \(message)"
         case .decodingError(let error):
-            return "Не вдалося розпарсити JSON-відповідь: \(error.localizedDescription)"
+            return "Не вдалося обробити JSON-відповідь: \(error.localizedDescription)"
         case .networkError(let error):
             return "Проблема з мережевим з'єднанням: \(error.localizedDescription)"
         }

@@ -5,6 +5,7 @@ protocol SpotifyAPIServiceProtocol {
     func search(query: String, filter: SpotifySearchFilter, limit: Int) async throws -> SpotifySearchResponse
     func fetchAlbumTracks(albumID: String) async throws -> [SpotifySimplifiedTrack]
     func fetchArtistAlbums(artistID: String) async throws -> [SpotifyAlbum]
+    func resetAuthToken()
 }
 
 /// Прошарок даних (Data Layer), що інкапсулює мережеві запити через `URLSession`,
@@ -21,17 +22,17 @@ final class SpotifyAPIService: SpotifyAPIServiceProtocol {
         self.authService = authService
     }
 
+    func resetAuthToken() {
+        authService.invalidateToken()
+    }
+
     /// Пошук треків, альбомів, виконавців та плейлистів через `GET /v1/search`
     func search(query: String, filter: SpotifySearchFilter, limit: Int = 10) async throws -> SpotifySearchResponse {
-        if SpotifyConfig.isDemoModeEnabled {
-            return try MockSpotifyData.search(query: query, filter: filter)
-        }
-
         var components = URLComponents(string: "\(SpotifyConfig.baseAPIURL)/search")
         components?.queryItems = [
             URLQueryItem(name: "q", value: query),
             URLQueryItem(name: "type", value: filter.apiTypeParameter),
-            URLQueryItem(name: "limit", value: String(min(max(limit, 1), 10))) // Обмеження до 10 для Dev Mode
+            URLQueryItem(name: "limit", value: String(min(max(limit, 1), 10)))
         ]
 
         guard let url = components?.url else {
@@ -43,10 +44,6 @@ final class SpotifyAPIService: SpotifyAPIServiceProtocol {
 
     /// Отримання списку треків альбому через `GET /v1/albums/{id}/tracks`
     func fetchAlbumTracks(albumID: String) async throws -> [SpotifySimplifiedTrack] {
-        if SpotifyConfig.isDemoModeEnabled {
-            return try MockSpotifyData.albumTracks(for: albumID)
-        }
-
         var components = URLComponents(string: "\(SpotifyConfig.baseAPIURL)/albums/\(albumID)/tracks")
         components?.queryItems = [URLQueryItem(name: "limit", value: "30")]
 
@@ -63,10 +60,6 @@ final class SpotifyAPIService: SpotifyAPIServiceProtocol {
 
     /// Отримання альбомів виконавця через `GET /v1/artists/{id}/albums`
     func fetchArtistAlbums(artistID: String) async throws -> [SpotifyAlbum] {
-        if SpotifyConfig.isDemoModeEnabled {
-            return try MockSpotifyData.artistAlbums(for: artistID)
-        }
-
         var components = URLComponents(string: "\(SpotifyConfig.baseAPIURL)/artists/\(artistID)/albums")
         components?.queryItems = [
             URLQueryItem(name: "include_groups", value: "album,single"),
@@ -86,8 +79,6 @@ final class SpotifyAPIService: SpotifyAPIServiceProtocol {
 
     // MARK: - Приватний універсальний метод для HTTP GET запитів
 
-    /// Виконує авторизований запит через `URLSession.shared.data(for:)` (сучасний async/await варіант `dataTask`),
-    /// автоматично підставляє Bearer-токен та оновлює його при 401 Unauthorized.
     private func performAuthorizedGET<T: Decodable>(url: URL, responseType: T.Type, retryOnUnauthorized: Bool = true) async throws -> T {
         let token = try await authService.getValidAccessToken()
 
@@ -95,6 +86,7 @@ final class SpotifyAPIService: SpotifyAPIServiceProtocol {
         request.httpMethod = "GET"
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.timeoutInterval = 20
 
         let data: Data
         let response: URLResponse
@@ -108,14 +100,13 @@ final class SpotifyAPIService: SpotifyAPIServiceProtocol {
             throw SpotifyError.networkError(URLError(.badServerResponse))
         }
 
-        // Якщо токен протермінувався на стороні сервера (401), скидаємо кеш і повторюємо запит 1 раз
         if httpResponse.statusCode == 401, retryOnUnauthorized {
             authService.invalidateToken()
             return try await performAuthorizedGET(url: url, responseType: responseType, retryOnUnauthorized: false)
         }
 
         guard (200...299).contains(httpResponse.statusCode) else {
-            let message = String(data: data, encoding: .utf8) ?? "HTTP Error"
+            let message = String(data: data, encoding: .utf8) ?? "HTTP \(httpResponse.statusCode)"
             throw SpotifyError.httpError(statusCode: httpResponse.statusCode, message: message)
         }
 

@@ -15,11 +15,10 @@ struct ArtistDetailView: View {
                     SpotifyArtworkView(
                         url: artist.coverURL,
                         systemPlaceholder: "music.mic",
-                        size: 160,
-                        cornerRadius: 80,
-                        accentColor: .purple
+                        size: 150,
+                        cornerRadius: 75
                     )
-                    .shadow(radius: 8)
+                    .shadow(color: .black.opacity(0.12), radius: 6, x: 0, y: 3)
 
                     Text(artist.name)
                         .font(.title2.bold())
@@ -29,12 +28,12 @@ struct ArtistDetailView: View {
                         .foregroundColor(.secondary)
                         .multilineTextAlignment(.center)
 
-                    HStack(spacing: 20) {
+                    HStack(spacing: 18) {
                         if let followers = artist.followers?.total {
-                            Label("\(followers.formatted()) підписників", systemImage: "person.2.fill")
+                            Label("\(followers.formatted()) підписників", systemImage: "person.2")
                         }
                         if let popularity = artist.popularity {
-                            Label("Рейтинг: \(popularity)/100", systemImage: "chart.bar.fill")
+                            Label("Рейтинг: \(popularity)/100", systemImage: "chart.bar")
                         }
                     }
                     .font(.caption)
@@ -62,9 +61,8 @@ struct ArtistDetailView: View {
                             HStack(spacing: 12) {
                                 SpotifyArtworkView(
                                     url: album.coverURL,
-                                    systemPlaceholder: "square.stack.fill",
-                                    size: 46,
-                                    accentColor: .indigo
+                                    systemPlaceholder: "square.stack",
+                                    size: 46
                                 )
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(album.name)

@@ -1,13 +1,12 @@
 import SwiftUI
+import UIKit
 
 /// Перевикористовуваний компонент для асинхронного завантаження обкладинок Spotify.
-/// Якщо URL відсутній (наприклад, у Demo-режимі) або зображення не завантажилось, показує стильну заглушку.
 struct SpotifyArtworkView: View {
     let url: URL?
     let systemPlaceholder: String
     let size: CGFloat
-    var cornerRadius: CGFloat = 10
-    var accentColor: Color = .green
+    var cornerRadius: CGFloat = 8
 
     var body: some View {
         Group {
@@ -31,23 +30,24 @@ struct SpotifyArtworkView: View {
             }
         }
         .frame(width: size, height: size)
+        .clipped()
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+        .overlay(
+            RoundedRectangle(cornerRadius: cornerRadius)
+                .stroke(Color(uiColor: .separator).opacity(0.35), lineWidth: 0.5)
+        )
     }
 
     private func placeholderView(showSpinner: Bool) -> some View {
         ZStack {
-            LinearGradient(
-                colors: [accentColor.opacity(0.75), Color.black.opacity(0.8)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            Color(uiColor: .tertiarySystemFill)
+
             if showSpinner {
                 ProgressView()
-                    .tint(.white)
             } else {
                 Image(systemName: systemPlaceholder)
-                    .font(.system(size: size * 0.38))
-                    .foregroundColor(.white.opacity(0.9))
+                    .font(.system(size: size * 0.35))
+                    .foregroundColor(.secondary)
             }
         }
     }

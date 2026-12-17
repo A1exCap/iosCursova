@@ -14,12 +14,11 @@ struct AlbumDetailView: View {
                 VStack(spacing: 12) {
                     SpotifyArtworkView(
                         url: album.coverURL,
-                        systemPlaceholder: "square.stack.fill",
-                        size: 190,
-                        cornerRadius: 16,
-                        accentColor: .indigo
+                        systemPlaceholder: "square.stack",
+                        size: 180,
+                        cornerRadius: 12
                     )
-                    .shadow(radius: 10)
+                    .shadow(color: .black.opacity(0.12), radius: 6, x: 0, y: 3)
 
                     Text(album.name)
                         .font(.title3.bold())
