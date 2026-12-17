@@ -1,9 +1,10 @@
 import Foundation
 
-/// Типізовані помилки мережевого та локального шарів додатку «Менеджер книг».
+/// Типізовані помилки мережевого шару додатку «Менеджер книг».
 enum BookAPIError: LocalizedError {
     case emptyQuery
     case invalidURL
+    case missingAPIKeyOrRateLimited
     case rateLimited
     case httpError(statusCode: Int, message: String)
     case decodingError(Error)
@@ -15,14 +16,16 @@ enum BookAPIError: LocalizedError {
             return "Введіть назву книги або ім'я автора для пошуку."
         case .invalidURL:
             return "Не вдалося сформувати коректну URL-адресу запиту."
+        case .missingAPIKeyOrRateLimited:
+            return "Сервер Google Books повернув ліміт для анонімних запитів (HTTP 429). Вкажіть безкоштовний Google Books API Key у Налаштуваннях (іконка шестерні вгорі)."
         case .rateLimited:
-            return "Перевищено ліміт запитів до Google Books API (HTTP 429). Зачекайте трохи або додайте власний API Key у Налаштуваннях."
+            return "Перевищено ліміт запитів до Google Books API (HTTP 429). Зачекайте кілька секунд і спробуйте ще раз."
         case .httpError(let statusCode, let message):
             return "Помилка сервера Google Books (HTTP \(statusCode)): \(message)"
         case .decodingError(let error):
-            return "Помилка декодування JSON-відповіді: \(error.localizedDescription)"
+            return "Помилка обробки даних: \(error.localizedDescription)"
         case .networkError(let error):
-            return "Помилка мережі: \(error.localizedDescription)"
+            return "Помилка з'єднання з мережею: \(error.localizedDescription)"
         }
     }
 }

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Ідентифікована обгортка для передачі фотографії у модальне вікно
 private struct CapturedPhotoItem: Identifiable {
@@ -6,7 +7,7 @@ private struct CapturedPhotoItem: Identifiable {
     let image: UIImage
 }
 
-/// Ідентифікована обгортка для джерела камери / фотогалереї (запобігає race-condition у `.sheet`)
+/// Ідентифікована обгортка для джерела камери / фотогалереї
 private struct PickerSourceItem: Identifiable {
     let sourceType: UIImagePickerController.SourceType
     var id: Int { sourceType.rawValue }
@@ -19,6 +20,7 @@ struct SavedBookDetailView: View {
 
     @State private var isSourceDialogPresented = false
     @State private var activePickerSource: PickerSourceItem?
+    @State private var capturedBufferImage: UIImage?
     @State private var pendingCapturedPhoto: CapturedPhotoItem?
     @State private var noteCaptionInput: String = ""
     @State private var fullscreenNote: BookPhotoNote?
@@ -35,30 +37,29 @@ struct SavedBookDetailView: View {
         Group {
             if let book {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        // Верхня картка книги з локальною обкладинкою
-                        HStack(alignment: .top, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 16) {
+                        // Картка книги з локальною обкладинкою
+                        HStack(alignment: .top, spacing: 14) {
                             BookCoverView(
                                 localImage: readingListViewModel.loadLocalCover(for: book),
                                 remoteURL: book.remoteCoverURLString.flatMap(URL.init(string:)),
                                 title: book.title,
-                                width: 110,
-                                height: 160,
-                                cornerRadius: 12
+                                width: 96,
+                                height: 142,
+                                cornerRadius: 8
                             )
-                            .shadow(radius: 6)
 
-                            VStack(alignment: .leading, spacing: 6) {
+                            VStack(alignment: .leading, spacing: 5) {
                                 Text(book.title)
-                                    .font(.title3.bold())
+                                    .font(.headline)
 
                                 Text(book.authorsText)
                                     .font(.subheadline)
-                                    .foregroundColor(.accentColor)
+                                    .foregroundColor(.secondary)
 
                                 Text(book.ratingDisplay)
-                                    .font(.caption.bold())
-                                    .foregroundColor(.orange)
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
 
                                 if let pages = book.pageCount {
                                     Text("\(pages) стор.")
@@ -66,35 +67,36 @@ struct SavedBookDetailView: View {
                                         .foregroundColor(.secondary)
                                 }
 
-                                Text("Збережено: \(book.addedAt.formatted(date: .abbreviated, time: .omitted))")
+                                Text("Додано: \(book.addedAt.formatted(date: .abbreviated, time: .omitted))")
                                     .font(.caption2)
                                     .foregroundColor(.secondary)
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(16)
-                        .background(Color(.secondarySystemGroupedBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .padding(14)
+                        .background(Color(uiColor: .secondarySystemGroupedBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
 
                         // Блок фото-нотаток із камери (Системний ресурс)
                         photoNotesSection(for: book)
 
                         // Опис книги
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Анотація")
+                            Text("Опис")
                                 .font(.headline)
                             Text(book.descriptionText)
                                 .font(.subheadline)
                                 .foregroundColor(.secondary)
+                                .lineSpacing(3)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(16)
-                        .background(Color(.secondarySystemGroupedBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .padding(14)
+                        .background(Color(uiColor: .secondarySystemGroupedBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                     .padding()
                 }
-                .background(Color(.systemGroupedBackground))
+                .background(Color(uiColor: .systemGroupedBackground))
                 .navigationTitle("Збережена книга")
                 .navigationBarTitleDisplayMode(.inline)
                 .confirmationDialog(
@@ -119,13 +121,21 @@ struct SavedBookDetailView: View {
                     Text(
                         isCameraAvailable
                         ? "Сфотографуйте сторінку або цитату з книги."
-                        : "Камера недоступна в iOS Simulator — оберіть зображення з фотогалереї."
+                        : "Камера недоступна в симуляторі — оберіть зображення з фотогалереї."
                     )
                 }
-                .sheet(item: $activePickerSource) { pickerItem in
+                .sheet(
+                    item: $activePickerSource,
+                    onDismiss: {
+                        if let buffered = capturedBufferImage {
+                            capturedBufferImage = nil
+                            noteCaptionInput = ""
+                            pendingCapturedPhoto = CapturedPhotoItem(image: buffered)
+                        }
+                    }
+                ) { pickerItem in
                     CameraPickerView(sourceType: pickerItem.sourceType) { capturedImage in
-                        noteCaptionInput = ""
-                        pendingCapturedPhoto = CapturedPhotoItem(image: capturedImage)
+                        capturedBufferImage = capturedImage
                     }
                     .ignoresSafeArea()
                 }
@@ -136,11 +146,14 @@ struct SavedBookDetailView: View {
                     fullscreenNoteViewer(note: note, bookID: book.id)
                 }
             } else {
-                ContentUnavailableView(
-                    "Книгу видалено",
-                    systemImage: "trash",
-                    description: Text("Ця книга більше не входить до вашого списку для читання.")
-                )
+                VStack(spacing: 10) {
+                    Image(systemName: "book.closed")
+                        .font(.system(size: 38))
+                        .foregroundColor(.secondary)
+                    Text("Книгу видалено зі списку")
+                        .font(.headline)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
     }
@@ -150,33 +163,37 @@ struct SavedBookDetailView: View {
     private func photoNotesSection(for book: SavedBook) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Label("Фото-нотатки", systemImage: "camera.viewfinder")
+                Text("Фото-нотатки")
                     .font(.headline)
                 Spacer()
                 Button {
                     isSourceDialogPresented = true
                 } label: {
-                    Label("Зробити фото", systemImage: "plus.circle.fill")
-                        .font(.subheadline.bold())
+                    Label("Додати фото", systemImage: "camera")
+                        .font(.subheadline.weight(.medium))
                 }
             }
 
             if book.photoNotes.isEmpty {
-                Text("Поки що немає фото-нотаток. Натисніть «Зробити фото», щоб сфотографувати цитату чи сторінку камерою та прив'язати її до цієї книги.")
+                Text("Немає фото-нотаток. Натисніть «Додати фото», щоб сфотографувати сторінку чи цитату та прив'язати її до цієї книги.")
                     .font(.footnote)
                     .foregroundColor(.secondary)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 4)
             } else {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
                     ForEach(book.photoNotes) { note in
                         VStack(alignment: .leading, spacing: 6) {
                             if let uiImage = readingListViewModel.loadPhotoNoteImage(fileName: note.imageFileName) {
-                                Image(uiImage: uiImage)
-                                    .resizable()
-                                    .scaledToFill()
+                                Color.clear
                                     .frame(height: 120)
-                                    .frame(maxWidth: .infinity)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .overlay(
+                                        Image(uiImage: uiImage)
+                                            .resizable()
+                                            .scaledToFill()
+                                    )
+                                    .clipped()
+                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                                    .contentShape(Rectangle())
                                     .onTapGesture {
                                         fullscreenNote = note
                                     }
@@ -184,7 +201,6 @@ struct SavedBookDetailView: View {
 
                             Text(note.caption)
                                 .font(.caption)
-                                .fontWeight(.medium)
                                 .lineLimit(2)
 
                             HStack {
@@ -201,15 +217,15 @@ struct SavedBookDetailView: View {
                             }
                         }
                         .padding(8)
-                        .background(Color(.systemBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .background(Color(uiColor: .systemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
                     }
                 }
             }
         }
-        .padding(16)
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .padding(14)
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     // MARK: - Модальне вікно введення підпису до зробленого фото
@@ -220,12 +236,12 @@ struct SavedBookDetailView: View {
                 Image(uiImage: captured.image)
                     .resizable()
                     .scaledToFit()
-                    .frame(maxHeight: 280)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .frame(maxHeight: 260)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
 
-                TextField("Коментар або номер сторінки (необов'язково)", text: $noteCaptionInput)
+                TextField("Коментар або сторінка (необов'язково)", text: $noteCaptionInput)
                     .padding(12)
-                    .background(Color(.secondarySystemBackground))
+                    .background(Color(uiColor: .secondarySystemBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 10))
 
                 Spacer()
@@ -257,7 +273,7 @@ struct SavedBookDetailView: View {
 
     private func fullscreenNoteViewer(note: BookPhotoNote, bookID: String) -> some View {
         NavigationStack {
-            VStack(spacing: 16) {
+            VStack(spacing: 14) {
                 if let uiImage = readingListViewModel.loadPhotoNoteImage(fileName: note.imageFileName) {
                     Image(uiImage: uiImage)
                         .resizable()
@@ -274,14 +290,14 @@ struct SavedBookDetailView: View {
                     .foregroundColor(.secondary)
                     .padding(.bottom)
             }
-            .background(Color(.systemBackground))
+            .background(Color(uiColor: .systemBackground))
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .navigationBarLeading) {
                     Button("Закрити") {
                         fullscreenNote = nil
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button(role: .destructive) {
                         readingListViewModel.deletePhotoNote(noteID: note.id, fromBookID: bookID)
                         fullscreenNote = nil

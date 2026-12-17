@@ -1,14 +1,15 @@
 import SwiftUI
+import UIKit
 
 /// Компонент відображення обкладинки книги: підтримує як локальний `UIImage` (для офлайн-доступу),
-/// так і асинхронне завантаження за URL (`AsyncImage`), а також стильну заглушку за замовчуванням.
+/// так і асинхронне завантаження за URL (`AsyncImage`), а також просту стандартну заглушку.
 struct BookCoverView: View {
     let localImage: UIImage?
     let remoteURL: URL?
     let title: String
     let width: CGFloat
     let height: CGFloat
-    var cornerRadius: CGFloat = 10
+    var cornerRadius: CGFloat = 8
 
     var body: some View {
         Group {
@@ -36,34 +37,30 @@ struct BookCoverView: View {
             }
         }
         .frame(width: width, height: height)
+        .clipped()
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
         .overlay(
             RoundedRectangle(cornerRadius: cornerRadius)
-                .stroke(Color(.systemGray4), lineWidth: 0.5)
+                .stroke(Color(uiColor: .separator).opacity(0.4), lineWidth: 0.5)
         )
     }
 
     private func placeholderView(isLoading: Bool) -> some View {
         ZStack {
-            LinearGradient(
-                colors: [Color.indigo.opacity(0.85), Color.blue.opacity(0.7)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            Color(uiColor: .tertiarySystemFill)
 
             VStack(spacing: 6) {
                 if isLoading {
                     ProgressView()
-                        .tint(.white)
                 } else {
-                    Image(systemName: "book.closed.fill")
-                        .font(.system(size: max(18, width * 0.28)))
-                        .foregroundColor(.white.opacity(0.9))
+                    Image(systemName: "book.closed")
+                        .font(.system(size: max(18, width * 0.25)))
+                        .foregroundColor(.secondary)
 
                     if width >= 100 {
                         Text(title)
-                            .font(.caption2.bold())
-                            .foregroundColor(.white)
+                            .font(.caption2)
+                            .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                             .lineLimit(3)
                             .padding(.horizontal, 8)

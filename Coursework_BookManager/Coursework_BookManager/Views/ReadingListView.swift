@@ -9,11 +9,21 @@ struct ReadingListView: View {
         NavigationStack {
             Group {
                 if readingListViewModel.savedBooks.isEmpty {
-                    ContentUnavailableView(
-                        "Список для читання порожній",
-                        systemImage: "books.vertical",
-                        description: Text("Знайдіть цікаву книгу на вкладці «Пошук» та збережіть її, щоб мати офлайн-доступ і прикріплювати фото-нотатки.")
-                    )
+                    VStack(spacing: 12) {
+                        Image(systemName: "books.vertical")
+                            .font(.system(size: 42))
+                            .foregroundColor(.secondary)
+
+                        Text("Список для читання порожній")
+                            .font(.headline)
+
+                        Text("Збережіть книгу з вкладки «Пошук», щоб переглядати її офлайн та додавати фото-нотатки.")
+                            .font(.subheadline)
+                            .foregroundColor(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 28)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     List {
                         ForEach(readingListViewModel.savedBooks) { savedBook in
@@ -25,12 +35,12 @@ struct ReadingListView: View {
                                         localImage: readingListViewModel.loadLocalCover(for: savedBook),
                                         remoteURL: savedBook.remoteCoverURLString.flatMap(URL.init(string:)),
                                         title: savedBook.title,
-                                        width: 56,
-                                        height: 82,
-                                        cornerRadius: 8
+                                        width: 54,
+                                        height: 80,
+                                        cornerRadius: 6
                                     )
 
-                                    VStack(alignment: .leading, spacing: 5) {
+                                    VStack(alignment: .leading, spacing: 4) {
                                         Text(savedBook.title)
                                             .font(.headline)
                                             .lineLimit(2)
@@ -42,16 +52,18 @@ struct ReadingListView: View {
 
                                         HStack(spacing: 12) {
                                             Text(savedBook.ratingDisplay)
-                                                .font(.caption.bold())
-                                                .foregroundColor(.orange)
-
-                                            Label("\(savedBook.photoNotes.count) фото", systemImage: "camera.fill")
                                                 .font(.caption)
-                                                .foregroundColor(.blue)
+                                                .foregroundColor(.secondary)
+
+                                            if !savedBook.photoNotes.isEmpty {
+                                                Label("\(savedBook.photoNotes.count) фото", systemImage: "camera")
+                                                    .font(.caption)
+                                                    .foregroundColor(.accentColor)
+                                            }
                                         }
                                     }
                                 }
-                                .padding(.vertical, 4)
+                                .padding(.vertical, 3)
                             }
                         }
                         .onDelete { offsets in
@@ -61,10 +73,10 @@ struct ReadingListView: View {
                     .listStyle(.insetGrouped)
                 }
             }
-            .navigationTitle("Список для читання")
+            .navigationTitle("Для читання")
             .toolbar {
                 if !readingListViewModel.savedBooks.isEmpty {
-                    ToolbarItem(placement: .topBarTrailing) {
+                    ToolbarItem(placement: .navigationBarTrailing) {
                         EditButton()
                     }
                 }
@@ -73,7 +85,9 @@ struct ReadingListView: View {
     }
 }
 
-#Preview {
-    ReadingListView()
-        .environmentObject(ReadingListViewModel())
+struct ReadingListView_Previews: PreviewProvider {
+    static var previews: some View {
+        ReadingListView()
+            .environmentObject(ReadingListViewModel())
+    }
 }

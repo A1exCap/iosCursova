@@ -308,7 +308,7 @@
 			defaultConfigurationName = Release;
 		};
 		5984919CE5A4BA4F13A1CB54 /* Build configuration list for PBXNativeTarget "Lab5_SpotifyExplorer" */ = {
-			isa = XCBuildConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				3752B76027E93AE8F80119C4 /* Debug */,
 				D5C461EDC49B94E88A142A44 /* Release */,

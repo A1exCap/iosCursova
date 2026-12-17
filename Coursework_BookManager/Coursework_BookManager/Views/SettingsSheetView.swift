@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Екран налаштувань Google Books API (опціональний API Key)
+/// Екран налаштувань Google Books API Key
 struct SettingsSheetView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var apiKey: String = BookAPIConfig.apiKey
@@ -8,11 +8,12 @@ struct SettingsSheetView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Google Books API Key (опційно)") {
-                    SecureField("Вставте API Key, якщо є", text: $apiKey)
+                Section("Google Books API Key") {
+                    TextField("Вставте ключ (AIza...)", text: $apiKey)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                    Text("Публічний пошук працює без ключа, але власний ключ із Google Cloud Console збільшує добовий ліміт запитів.")
+
+                    Text("Ключ із Google Cloud Console (Books API) передається в параметрі key= запиту /books/v1/volumes.")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }

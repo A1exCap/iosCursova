@@ -260,7 +260,7 @@
 			defaultConfigurationName = Release;
 		};
 		9F5943CFE34E54100F42FB7D /* Build configuration list for PBXNativeTarget "Lab4_ProfileUI" */ = {
-			isa = XCBuildConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				CB788F247407C471C6A6800F /* Debug */,
 				AC49F3222EBEE104915FBA6B /* Release */,

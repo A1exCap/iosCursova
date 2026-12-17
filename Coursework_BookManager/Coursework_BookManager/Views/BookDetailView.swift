@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Детальний екран книги (Екран №3 за вимогами завдання):
 /// містить велику обкладинку, повний опис, рейтинг, метадані та кнопку додавання в «Список для читання».
@@ -16,26 +17,26 @@ struct BookDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 20) {
+            VStack(spacing: 18) {
                 // Велика обкладинка книги
                 BookCoverView(
                     localImage: nil,
                     remoteURL: book.coverURL,
                     title: book.title,
-                    width: 190,
-                    height: 275,
-                    cornerRadius: 14
+                    width: 175,
+                    height: 255,
+                    cornerRadius: 10
                 )
-                .shadow(color: Color.black.opacity(0.22), radius: 14, x: 0, y: 8)
+                .shadow(color: Color.black.opacity(0.14), radius: 8, x: 0, y: 4)
                 .padding(.top, 8)
 
                 // Назва та автори
                 VStack(spacing: 6) {
                     Text(book.title)
-                        .font(.title2.bold())
+                        .font(.title3.bold())
                         .multilineTextAlignment(.center)
 
-                    if let subtitle = book.volumeInfo.subtitle {
+                    if let subtitle = book.volumeInfo.subtitle, !subtitle.isEmpty {
                         Text(subtitle)
                             .font(.subheadline)
                             .foregroundColor(.secondary)
@@ -43,84 +44,90 @@ struct BookDetailView: View {
                     }
 
                     Text(book.authorsFormatted)
-                        .font(.headline)
-                        .foregroundColor(.accentColor)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundColor(.secondary)
                         .multilineTextAlignment(.center)
                 }
 
-                // Кнопка збереження у локальний «Список для читання»
-                Button {
-                    Task {
-                        await readingListViewModel.toggleSave(book: book)
-                    }
-                } label: {
-                    HStack {
-                        if isSaving {
-                            ProgressView()
-                                .tint(.white)
-                        } else {
-                            Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
-                        }
-                        Text(isSaved ? "У списку для читання (Натисніть, щоб прибрати)" : "Додати до списку для читання")
-                            .fontWeight(.semibold)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(isSaved ? Color.green : Color.accentColor)
-                    .foregroundColor(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
-                .disabled(isSaving)
-
-                if isSaved {
-                    NavigationLink {
-                        SavedBookDetailView(bookID: book.id)
-                    } label: {
-                        Label("Відкрити в «Списку для читання» (Фото-нотатки)", systemImage: "camera.fill")
-                            .font(.subheadline.bold())
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(Color.orange.opacity(0.14))
-                            .foregroundColor(.orange)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                    }
-                }
-
-                // Ключові характеристики (рейтинг, рік, сторінки, видавець)
-                HStack(spacing: 12) {
-                    metricBox(title: "Рейтинг", value: book.ratingText, icon: "star.fill", color: .orange)
-                    metricBox(
+                // Короткі характеристики в одну лінію
+                HStack(spacing: 0) {
+                    infoColumn(title: "Рейтинг", value: book.ratingText)
+                    Divider().frame(height: 32)
+                    infoColumn(
                         title: "Сторінки",
-                        value: book.volumeInfo.pageCount.map { "\($0)" } ?? "—",
-                        icon: "book.pages",
-                        color: .blue
+                        value: book.volumeInfo.pageCount.map { "\($0)" } ?? "—"
                     )
-                    metricBox(
+                    Divider().frame(height: 32)
+                    infoColumn(
                         title: "Рік",
-                        value: book.volumeInfo.publishedDate?.prefix(4).description ?? "—",
-                        icon: "calendar",
-                        color: .purple
+                        value: book.volumeInfo.publishedDate.map { String($0.prefix(4)) } ?? "—"
                     )
+                }
+                .padding(.vertical, 10)
+                .background(Color(uiColor: .secondarySystemGroupedBackground))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+
+                // Кнопки збереження та переходу до фото-нотаток
+                VStack(spacing: 10) {
+                    Button {
+                        Task {
+                            await readingListViewModel.toggleSave(book: book)
+                        }
+                    } label: {
+                        HStack(spacing: 8) {
+                            if isSaving {
+                                ProgressView()
+                                    .tint(.white)
+                            } else {
+                                Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
+                            }
+                            Text(isSaved ? "Прибрати зі списку для читання" : "Додати до списку для читання")
+                                .fontWeight(.semibold)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 13)
+                        .background(isSaved ? Color(uiColor: .systemGray) : Color.accentColor)
+                        .foregroundColor(.white)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                    }
+                    .disabled(isSaving)
+
+                    if isSaved {
+                        NavigationLink {
+                            SavedBookDetailView(bookID: book.id)
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "camera")
+                                Text("Фото-нотатки до книги")
+                                    .fontWeight(.medium)
+                            }
+                            .font(.subheadline)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 11)
+                            .background(Color(uiColor: .secondarySystemGroupedBackground))
+                            .foregroundColor(.accentColor)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+                    }
                 }
 
                 // Повний опис (анотація)
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Анотація")
+                    Text("Опис")
                         .font(.headline)
 
                     Text(book.descriptionText)
                         .font(.body)
-                        .foregroundColor(.secondary)
-                        .lineSpacing(4)
+                        .foregroundColor(.primary)
+                        .lineSpacing(3)
 
-                    if let publisher = book.volumeInfo.publisher {
+                    if let publisher = book.volumeInfo.publisher, !publisher.isEmpty {
                         Divider()
                         HStack {
                             Text("Видавництво")
                                 .foregroundColor(.secondary)
                             Spacer()
                             Text(publisher)
-                                .fontWeight(.medium)
                         }
                         .font(.subheadline)
                     }
@@ -131,7 +138,6 @@ struct BookDetailView: View {
                                 .foregroundColor(.secondary)
                             Spacer()
                             Text(categories.joined(separator: ", "))
-                                .fontWeight(.medium)
                                 .multilineTextAlignment(.trailing)
                         }
                         .font(.subheadline)
@@ -139,31 +145,26 @@ struct BookDetailView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(16)
-                .background(Color(.secondarySystemGroupedBackground))
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .background(Color(uiColor: .secondarySystemGroupedBackground))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
-        .navigationTitle("Деталі книги")
+        .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle("Про книгу")
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func metricBox(title: String, value: String, icon: String, color: Color) -> some View {
-        VStack(spacing: 6) {
-            Image(systemName: icon)
-                .foregroundColor(color)
+    private func infoColumn(title: String, value: String) -> some View {
+        VStack(spacing: 4) {
             Text(value)
-                .font(.caption.bold())
+                .font(.subheadline.weight(.semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(title)
-                .font(.caption2)
+                .font(.caption)
                 .foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }

@@ -61,7 +61,8 @@ final class ReadingListStorageService {
     /// Зберігає байти обкладинки на диск і повертає ім'я файлу
     func saveCoverImageData(_ data: Data, forBookID bookID: String) -> String? {
         createDirectoriesIfNeeded()
-        let safeBookID = bookID.replacingOccurrences(of: "/", with: "_")
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_"))
+        let safeBookID = String(bookID.unicodeScalars.map { allowed.contains($0) ? Character($0) : "_" })
         let fileName = "cover_\(safeBookID).jpg"
         let targetURL = coversDirectoryURL.appendingPathComponent(fileName)
 

@@ -4,14 +4,14 @@ import SwiftUI
 struct BookResultsView: View {
     @ObservedObject var viewModel: BookSearchViewModel
     @EnvironmentObject private var readingListViewModel: ReadingListViewModel
+    @State private var isShowingSettings = false
 
     var body: some View {
         Group {
             if viewModel.isLoading {
-                VStack(spacing: 14) {
+                VStack(spacing: 12) {
                     ProgressView()
-                        .scaleEffect(1.2)
-                    Text("Шукаємо книги за запитом «\(viewModel.lastSubmittedQuery)»...")
+                    Text("Пошук книг...")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
@@ -19,11 +19,7 @@ struct BookResultsView: View {
             } else if let errorMessage = viewModel.errorMessage, viewModel.books.isEmpty {
                 errorStateView(message: errorMessage)
             } else if viewModel.books.isEmpty {
-                ContentUnavailableView(
-                    "Книг не знайдено",
-                    systemImage: "book.closed",
-                    description: Text("За запитом «\(viewModel.lastSubmittedQuery)» немає збігів. Спробуйте змінити ключові слова.")
-                )
+                emptyResultsView
             } else {
                 List {
                     Section {
@@ -43,54 +39,89 @@ struct BookResultsView: View {
                             }
                         }
                     } header: {
-                        Text("Знайдено приблизно \(viewModel.totalItems) результатів")
+                        Text("Знайдено результатів: \(viewModel.totalItems)")
                     }
 
-                    // Нижня секція пагінації
                     if viewModel.hasMorePages || viewModel.isLoadingMore {
                         Section {
-                            HStack {
-                                Spacer()
-                                if viewModel.isLoadingMore {
-                                    ProgressView("Завантаження наступної сторінки...")
-                                } else {
-                                    Button("Завантажити ще") {
-                                        Task { await viewModel.loadNextPageIfNeeded() }
-                                    }
-                                    .font(.subheadline.bold())
+                            VStack(spacing: 8) {
+                                if let paginationError = viewModel.errorMessage {
+                                    Text(paginationError)
+                                        .font(.caption)
+                                        .foregroundColor(.red)
+                                        .multilineTextAlignment(.center)
                                 }
-                                Spacer()
+
+                                HStack {
+                                    Spacer()
+                                    if viewModel.isLoadingMore {
+                                        ProgressView("Завантаження...")
+                                    } else {
+                                        Button("Завантажити ще") {
+                                            Task { await viewModel.loadNextPageIfNeeded() }
+                                        }
+                                    }
+                                    Spacer()
+                                }
                             }
-                            .padding(.vertical, 6)
+                            .padding(.vertical, 4)
                         }
                     }
                 }
                 .listStyle(.insetGrouped)
             }
         }
-        .navigationTitle("Результати: \(viewModel.lastSubmittedQuery)")
+        .navigationTitle(viewModel.lastSubmittedQuery)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $isShowingSettings) {
+            SettingsSheetView()
+        }
+    }
+
+    private var emptyResultsView: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "book.closed")
+                .font(.system(size: 40))
+                .foregroundColor(.secondary)
+
+            Text("Нічого не знайдено")
+                .font(.headline)
+
+            Text("За запитом «\(viewModel.lastSubmittedQuery)» книг не знайдено. Спробуйте іншу назву або автора.")
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private func errorStateView(message: String) -> some View {
-        VStack(spacing: 16) {
-            Image(systemName: "wifi.exclamationmark")
-                .font(.system(size: 46))
-                .foregroundColor(.orange)
+        VStack(spacing: 14) {
+            Image(systemName: "exclamationmark.triangle")
+                .font(.system(size: 40))
+                .foregroundColor(.secondary)
 
-            Text("Помилка отримання даних")
-                .font(.title3.bold())
+            Text("Не вдалося завантажити книги")
+                .font(.headline)
 
             Text(message)
-                .font(.footnote)
+                .font(.subheadline)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal)
+                .padding(.horizontal, 24)
 
-            Button("Повторити") {
-                Task { await viewModel.searchBooks() }
+            HStack(spacing: 12) {
+                Button("Повторити") {
+                    Task { await viewModel.searchBooks() }
+                }
+                .buttonStyle(.borderedProminent)
+
+                Button("API Key") {
+                    isShowingSettings = true
+                }
+                .buttonStyle(.bordered)
             }
-            .buttonStyle(.borderedProminent)
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleDisplayName</key>
+	<string>Менеджер книг</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Додатку потрібен доступ до камери для створення фото-нотаток до збережених книг.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

@@ -2,7 +2,6 @@ import Foundation
 import UIKit
 
 /// ViewModel для управління локальним «Списком для читання» та фото-нотатками до збережених книг.
-@MainActor
 final class ReadingListViewModel: ObservableObject {
     @Published private(set) var savedBooks: [SavedBook] = []
     @Published private(set) var isSavingBookID: String?
@@ -28,6 +27,7 @@ final class ReadingListViewModel: ObservableObject {
     }
 
     /// Зберігає книгу локально разом із завантаженим файлом обкладинки
+    @MainActor
     func toggleSave(book: BookVolume) async {
         if isSaved(bookID: book.id) {
             removeBook(withID: book.id)
@@ -65,7 +65,6 @@ final class ReadingListViewModel: ObservableObject {
         guard let index = savedBooks.firstIndex(where: { $0.id == id }) else { return }
         let book = savedBooks[index]
 
-        // Очищаємо локальні файли обкладинки та всіх фото-нотаток
         storage.deleteCoverImage(fileName: book.coverFileName)
         for note in book.photoNotes {
             storage.deleteNoteImage(fileName: note.imageFileName)
@@ -104,7 +103,7 @@ final class ReadingListViewModel: ObservableObject {
         let cleanCaption = caption.trimmingCharacters(in: .whitespacesAndNewlines)
         let note = BookPhotoNote(
             imageFileName: savedFileName,
-            caption: cleanCaption.isEmpty ? "Фото-нотатка від \(Date().formatted(date: .abbreviated, time: .shortened))" : cleanCaption
+            caption: cleanCaption.isEmpty ? "Фото-нотатка (\(Date().formatted(date: .abbreviated, time: .shortened)))" : cleanCaption
         )
 
         savedBooks[index].photoNotes.insert(note, at: 0)

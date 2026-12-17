@@ -3,13 +3,32 @@ import Foundation
 /// Конфігурація налаштувань Google Books API
 enum BookAPIConfig {
     static let baseURL = "https://www.googleapis.com/books/v1/volumes"
+    static let defaultAPIKey = ""
     private static let apiKeyStorageKey = "google_books_api_key"
 
-    /// Опціональний ключ Google Books API (публічний пошук працює і без нього, але з ключем ліміт запитів вищий)
+    /// Ключ Google Books API (використовує збережений у налаштуваннях або `defaultAPIKey`)
     static var apiKey: String {
-        get { UserDefaults.standard.string(forKey: apiKeyStorageKey) ?? "" }
-        set { UserDefaults.standard.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: apiKeyStorageKey) }
+        get {
+            let saved = UserDefaults.standard.string(forKey: apiKeyStorageKey)?
+                .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            return saved.isEmpty ? defaultAPIKey : saved
+        }
+        set {
+            UserDefaults.standard.set(
+                newValue.trimmingCharacters(in: .whitespacesAndNewlines),
+                forKey: apiKeyStorageKey
+            )
+        }
     }
+}
+
+/// Допоміжна модель для читання тексту помилки з JSON-відповіді Google API
+private struct GoogleErrorEnvelope: Decodable {
+    struct ErrorDetail: Decodable {
+        let code: Int?
+        let message: String?
+    }
+    let error: ErrorDetail?
 }
 
 /// Контракт мережевого шару для пошуку книг та завантаження обкладинок
@@ -68,12 +87,16 @@ final class BookAPIService: BookAPIServiceProtocol {
         }
 
         if httpResponse.statusCode == 429 {
+            if apiKey.isEmpty {
+                throw BookAPIError.missingAPIKeyOrRateLimited
+            }
             throw BookAPIError.rateLimited
         }
 
         guard (200...299).contains(httpResponse.statusCode) else {
-            let bodyMessage = String(data: data, encoding: .utf8) ?? "Невідома помилка сервера"
-            throw BookAPIError.httpError(statusCode: httpResponse.statusCode, message: bodyMessage)
+            let parsedMessage = (try? JSONDecoder().decode(GoogleErrorEnvelope.self, from: data))?.error?.message
+            let fallbackMessage = parsedMessage ?? "Код відповіді \(httpResponse.statusCode)"
+            throw BookAPIError.httpError(statusCode: httpResponse.statusCode, message: fallbackMessage)
         }
 
         do {

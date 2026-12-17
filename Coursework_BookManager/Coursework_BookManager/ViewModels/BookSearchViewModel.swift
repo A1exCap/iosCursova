@@ -2,7 +2,6 @@ import Foundation
 
 /// ViewModel для пошуку книг та пагінації результатів із Google Books API.
 /// Назва та відповідальності відповідають вимогам індивідуального завдання №5.
-@MainActor
 final class BookSearchViewModel: ObservableObject {
     @Published var searchText: String = ""
     @Published var searchScope: BookSearchScope = .all
@@ -20,6 +19,7 @@ final class BookSearchViewModel: ObservableObject {
     private let pageSize: Int = 15
     private var currentStartIndex: Int = 0
     private var activeFormattedQuery: String = ""
+    private var activeSearchToken = UUID()
     private let recentSearchesKey = "book_manager_recent_searches"
 
     init(apiService: BookAPIServiceProtocol = BookAPIService()) {
@@ -27,8 +27,7 @@ final class BookSearchViewModel: ObservableObject {
         self.recentSearches = UserDefaults.standard.stringArray(forKey: recentSearchesKey) ?? []
     }
 
-    /// Синхронно переводить стан у завантаження перед переходом на екран результатів,
-    /// щоб уникнути миттєвого миготіння порожнього стану.
+    /// Синхронно переводить стан у завантаження перед переходом на екран результатів
     func prepareSearchState(customQuery: String? = nil) {
         if let customQuery {
             searchText = customQuery
@@ -43,16 +42,21 @@ final class BookSearchViewModel: ObservableObject {
     }
 
     /// Виконує новий пошук з першої сторінки (`startIndex = 0`)
+    @MainActor
     func searchBooks(customQuery: String? = nil) async {
         let rawQuery = (customQuery ?? searchText).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !rawQuery.isEmpty else {
             errorMessage = BookAPIError.emptyQuery.localizedDescription
+            isLoading = false
             return
         }
 
         if let customQuery {
             searchText = customQuery
         }
+
+        let requestToken = UUID()
+        activeSearchToken = requestToken
 
         lastSubmittedQuery = rawQuery
         activeFormattedQuery = searchScope.buildQuery(from: rawQuery)
@@ -70,21 +74,26 @@ final class BookSearchViewModel: ObservableObject {
                 startIndex: 0,
                 maxResults: pageSize
             )
+            guard activeSearchToken == requestToken else { return }
+
             let fetched = response.items ?? []
             books = fetched
             totalItems = response.totalItems ?? fetched.count
             currentStartIndex = fetched.count
             hasMorePages = fetched.count == pageSize && currentStartIndex < totalItems
         } catch {
+            guard activeSearchToken == requestToken else { return }
             errorMessage = error.localizedDescription
         }
 
-        isLoading = false
+        if activeSearchToken == requestToken {
+            isLoading = false
+        }
     }
 
     /// Завантажує наступну сторінку результатів (пагінація через `startIndex`)
+    @MainActor
     func loadNextPageIfNeeded(currentItem: BookVolume? = nil) async {
-        // Якщо передано конкретний рядок зі списку — тригеримо дозавантаження лише на останніх 2 елементах
         if let currentItem {
             guard let index = books.firstIndex(where: { $0.id == currentItem.id }),
                   index >= books.count - 2 else {
@@ -96,6 +105,7 @@ final class BookSearchViewModel: ObservableObject {
             return
         }
 
+        let requestToken = activeSearchToken
         isLoadingMore = true
         errorMessage = nil
 
@@ -105,9 +115,9 @@ final class BookSearchViewModel: ObservableObject {
                 startIndex: currentStartIndex,
                 maxResults: pageSize
             )
-            let newItems = response.items ?? []
+            guard activeSearchToken == requestToken else { return }
 
-            // Дедуплікація за ID, оскільки Google Books може повертати перетин елементів при зсуві сторінок
+            let newItems = response.items ?? []
             let existingIDs = Set(books.map(\.id))
             let uniqueNewItems = newItems.filter { !existingIDs.contains($0.id) }
             books.append(contentsOf: uniqueNewItems)
@@ -118,10 +128,13 @@ final class BookSearchViewModel: ObservableObject {
             }
             hasMorePages = newItems.count == pageSize && currentStartIndex < totalItems
         } catch {
+            guard activeSearchToken == requestToken else { return }
             errorMessage = error.localizedDescription
         }
 
-        isLoadingMore = false
+        if activeSearchToken == requestToken {
+            isLoadingMore = false
+        }
     }
 
     private func saveRecentSearch(_ query: String) {

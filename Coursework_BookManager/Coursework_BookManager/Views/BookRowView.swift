@@ -11,12 +11,12 @@ struct BookRowView: View {
                 localImage: nil,
                 remoteURL: book.volumeInfo.imageLinks?.smallSecureURL ?? book.coverURL,
                 title: book.title,
-                width: 62,
-                height: 92,
-                cornerRadius: 8
+                width: 58,
+                height: 86,
+                cornerRadius: 6
             )
 
-            VStack(alignment: .leading, spacing: 5) {
+            VStack(alignment: .leading, spacing: 4) {
                 HStack(alignment: .top) {
                     Text(book.title)
                         .font(.headline)
@@ -36,13 +36,13 @@ struct BookRowView: View {
                     .foregroundColor(.secondary)
                     .lineLimit(1)
 
-                HStack(spacing: 10) {
+                HStack(spacing: 8) {
                     Text(book.ratingText)
-                        .font(.caption.bold())
-                        .foregroundColor(.orange)
+                        .font(.caption)
+                        .foregroundColor(book.volumeInfo.averageRating != nil ? .primary : .secondary)
 
-                    if let publishedDate = book.volumeInfo.publishedDate {
-                        Text(publishedDate)
+                    if let publishedDate = book.volumeInfo.publishedDate, !publishedDate.isEmpty {
+                        Text("• \(publishedDate.prefix(4))")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
@@ -56,6 +56,6 @@ struct BookRowView: View {
                 }
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, 3)
     }
 }

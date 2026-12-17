@@ -39,8 +39,22 @@ struct BookVolume: Codable, Identifiable, Hashable {
     let selfLink: String?
     let volumeInfo: VolumeInfo
 
+    init(id: String, selfLink: String? = nil, volumeInfo: VolumeInfo) {
+        self.id = id
+        self.selfLink = selfLink
+        self.volumeInfo = volumeInfo
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = (try? container.decode(String.self, forKey: .id)) ?? UUID().uuidString
+        self.selfLink = try? container.decodeIfPresent(String.self, forKey: .selfLink)
+        self.volumeInfo = (try? container.decodeIfPresent(VolumeInfo.self, forKey: .volumeInfo)) ?? VolumeInfo(title: "Без назви")
+    }
+
     var title: String {
-        volumeInfo.title
+        let trimmed = (volumeInfo.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? "Без назви" : trimmed
     }
 
     var authorsFormatted: String {
@@ -52,7 +66,6 @@ struct BookVolume: Codable, Identifiable, Hashable {
 
     var descriptionText: String {
         let raw = volumeInfo.description ?? "Опис для цієї книги відсутній у базі Google Books."
-        // Очищаємо можливі прості HTML-теги, які іноді трапляються в анотаціях Google Books
         return raw
             .replacingOccurrences(of: "<br>", with: "\n")
             .replacingOccurrences(of: "<br/>", with: "\n")
@@ -81,7 +94,7 @@ struct BookVolume: Codable, Identifiable, Hashable {
 
 /// Вкладений об'єкт метаданих книги (`volumeInfo`)
 struct VolumeInfo: Codable, Hashable {
-    let title: String
+    let title: String?
     let subtitle: String?
     let authors: [String]?
     let publisher: String?
@@ -94,11 +107,41 @@ struct VolumeInfo: Codable, Hashable {
     let imageLinks: ImageLinks?
     let language: String?
     let previewLink: String?
+
+    init(
+        title: String? = nil,
+        subtitle: String? = nil,
+        authors: [String]? = nil,
+        publisher: String? = nil,
+        publishedDate: String? = nil,
+        description: String? = nil,
+        pageCount: Int? = nil,
+        categories: [String]? = nil,
+        averageRating: Double? = nil,
+        ratingsCount: Int? = nil,
+        imageLinks: ImageLinks? = nil,
+        language: String? = nil,
+        previewLink: String? = nil
+    ) {
+        self.title = title
+        self.subtitle = subtitle
+        self.authors = authors
+        self.publisher = publisher
+        self.publishedDate = publishedDate
+        self.description = description
+        self.pageCount = pageCount
+        self.categories = categories
+        self.averageRating = averageRating
+        self.ratingsCount = ratingsCount
+        self.imageLinks = imageLinks
+        self.language = language
+        self.previewLink = previewLink
+    }
 }
 
 /// Вкладений об'єкт посилань на обкладинку (`imageLinks`).
-/// Важливо: Google Books часто повертає `http://`, який iOS (App Transport Security) блокує,
-/// тому ми автоматично замінюємо `http://` на `https://`.
+/// Google Books часто повертає `http://`, який iOS App Transport Security блокує,
+/// тому посилання автоматично приводяться до `https://`.
 struct ImageLinks: Codable, Hashable {
     let smallThumbnail: String?
     let thumbnail: String?
@@ -112,8 +155,7 @@ struct ImageLinks: Codable, Hashable {
         guard let rawURL = candidates.compactMap({ $0 }).first else {
             return nil
         }
-        let httpsURL = rawURL.replacingOccurrences(of: "http://", with: "https://")
-        return URL(string: httpsURL)
+        return Self.makeSecureURL(from: rawURL)
     }
 
     var smallSecureURL: URL? {
@@ -121,6 +163,18 @@ struct ImageLinks: Codable, Hashable {
         guard let rawURL = candidates.compactMap({ $0 }).first else {
             return nil
         }
-        return URL(string: rawURL.replacingOccurrences(of: "http://", with: "https://"))
+        return Self.makeSecureURL(from: rawURL)
+    }
+
+    private static func makeSecureURL(from raw: String) -> URL? {
+        let https = raw
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "http://", with: "https://")
+        if let direct = URL(string: https) {
+            return direct
+        }
+        return https
+            .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
+            .flatMap(URL.init(string:))
     }
 }
