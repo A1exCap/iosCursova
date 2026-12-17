@@ -36,11 +36,11 @@ Spotify Web API використовує протокол **OAuth 2.0 (Client Cr
 Проєкт поділено на чіткі шари:
 - **Models (`Models/SpotifyModels.swift`):** структури `SpotifyTokenResponse`, `SpotifySearchResponse`, `SpotifyPagingObject<T>`, `SpotifyTrack`, `SpotifyAlbum`, `SpotifyArtist`, `SpotifyPlaylist`, що реалізують протокол `Codable` та `CodingKeys` для перетворення `snake_case` у `camelCase`.
 - **Data Layer (`Services/`):**
-  - `SpotifyConfig.swift` — конфігурація URL та збереження ключів (`UserDefaults`).
+  - `SpotifyConfig.swift` — конфігурація ендпоінтів і облікових даних для авторизації в Spotify Web API.
   - `SpotifyError.swift` — перерахування типізованих помилок (`LocalizedError`).
   - `SpotifyAuthService.swift` — реалізація `SpotifyAuthServiceProtocol` для отримання й кешування OAuth2 Bearer-токена.
   - `SpotifyAPIService.swift` — реалізація `SpotifyAPIServiceProtocol` на базі `URLSession.shared` (`async/await`) з автоматичним оновленням токена при коді `401 Unauthorized`.
-  - `MockSpotifyData.swift` — вбудований JSON-провайдер у точному форматі Spotify Web API для демонстрації роботи додатку без обов'язкової наявності преміум-ключів.
+  - `MockSpotifyData.swift` — резервний Demo-провайдер JSON у форматі Spotify Web API на випадок роботи без мережі або без заданих ключів.
 - **ViewModel (`ViewModels/SpotifySearchViewModel.swift`):** клас `SpotifySearchViewModel` (`@MainActor`, `ObservableObject`) керує пошуковим запитом, фільтром категорій (`SpotifySearchFilter`), станом завантаження та помилками.
 - **View (`Views/`):** `ContentView`, `TrackDetailView`, `AlbumDetailView`, `ArtistDetailView`, `SettingsView`, `SpotifyArtworkView`.
 
@@ -88,8 +88,13 @@ private func performAuthorizedGET<T: Decodable>(
 }
 ```
 
-## 6. Скріншоти роботи програми та Postman
-> *[Додайте скріншоти запиту в Postman (за наявності ключів) та скріншоти головного екрану, деталей альбому/виконавця з Xcode Simulator]*
+## 6. Скріншоти роботи програми та перевірки API
+> *[Додайте скріншоти запиту в Postman / cURL та скріншоти головного екрану, деталей треку, альбому й виконавця з Xcode Simulator]*
+
+Під час перевірки запитів до реального Spotify Web API успішно підтверджено:
+- отримання OAuth 2.0 Bearer-токена через `POST https://accounts.spotify.com/api/token` (`expires_in: 3600`);
+- пошук треків, альбомів і виконавців через `GET /v1/search` (`HTTP 200 OK`);
+- завантаження списку треків альбому (`/v1/albums/{id}/tracks`) та дискографії виконавця (`/v1/artists/{id}/albums`).
 
 ## 7. Висновки
 У ході лабораторної роботи №5 створено багатошаровий SwiftUI-додаток із використанням REST API Spotify. Реалізовано окремий прошарок даних (`SpotifyAuthService`, `SpotifyAPIService`), типізоване декодування JSON (`Codable`), реактивний шар MVVM (`SpotifySearchViewModel`) та навігаційний інтерфейс із підтримкою пошуку й фільтрації.
