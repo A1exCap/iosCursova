@@ -23,6 +23,7 @@
 | **6. Системні Ресурси** | `CameraPickerView` (`UIViewControllerRepresentable` поверх `UIImagePickerController`) — запуск системної камери (або галереї / тестового знімка в iOS Simulator), стискання в JPEG та прикріплення фото-нотатки до конкретної збереженої книги у `Documents/BookNotes/`. Додано дозволи `NSCameraUsageDescription` і `NSPhotoLibraryUsageDescription` в `Info.plist`. |
 
 ## 3. Структура проєкту (`Coursework_BookManager`)
+Репозиторій проєкту: `https://github.com/A1exCap/curs`
 - `Coursework_BookManagerApp.swift` — ініціалізація додатку та спільного `ReadingListViewModel` через `.environmentObject(...)`.
 - `Info.plist` — опис дозволів конфіденційності на доступ до камери та фотогалереї.
 - `Models/BookModels.swift`, `Models/SavedBookModels.swift` — мережеві та локальні `Codable`-моделі.
