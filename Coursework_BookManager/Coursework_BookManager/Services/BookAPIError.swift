@@ -16,7 +16,7 @@ enum BookAPIError: LocalizedError {
         case .invalidURL:
             return "Не вдалося сформувати коректну URL-адресу запиту."
         case .rateLimited:
-            return "Перевищено ліміт запитів до Google Books API (HTTP 429). Спробуйте трохи пізніше, додайте API Key у Налаштуваннях або увімкніть Demo-дані."
+            return "Перевищено ліміт запитів до Google Books API (HTTP 429). Зачекайте трохи або додайте власний API Key у Налаштуваннях."
         case .httpError(let statusCode, let message):
             return "Помилка сервера Google Books (HTTP \(statusCode)): \(message)"
         case .decodingError(let error):

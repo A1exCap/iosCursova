@@ -13,10 +13,8 @@ final class BookSearchViewModel: ObservableObject {
     @Published private(set) var isLoadingMore: Bool = false
     @Published private(set) var hasMorePages: Bool = false
     @Published private(set) var errorMessage: String?
-    @Published private(set) var isRateLimitedError: Bool = false
     @Published private(set) var lastSubmittedQuery: String = ""
     @Published private(set) var recentSearches: [String] = []
-    @Published var isDemoMode: Bool = BookAPIConfig.isDemoModeEnabled
 
     private let apiService: BookAPIServiceProtocol
     private let pageSize: Int = 15
@@ -40,7 +38,6 @@ final class BookSearchViewModel: ObservableObject {
         lastSubmittedQuery = rawQuery
         books = []
         errorMessage = nil
-        isRateLimitedError = false
         hasMorePages = false
         isLoading = true
     }
@@ -50,7 +47,6 @@ final class BookSearchViewModel: ObservableObject {
         let rawQuery = (customQuery ?? searchText).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !rawQuery.isEmpty else {
             errorMessage = BookAPIError.emptyQuery.localizedDescription
-            isRateLimitedError = false
             return
         }
 
@@ -58,14 +54,12 @@ final class BookSearchViewModel: ObservableObject {
             searchText = customQuery
         }
 
-        isDemoMode = BookAPIConfig.isDemoModeEnabled
         lastSubmittedQuery = rawQuery
         activeFormattedQuery = searchScope.buildQuery(from: rawQuery)
         currentStartIndex = 0
         books = []
         hasMorePages = false
         errorMessage = nil
-        isRateLimitedError = false
         isLoading = true
 
         saveRecentSearch(rawQuery)
@@ -81,11 +75,6 @@ final class BookSearchViewModel: ObservableObject {
             totalItems = response.totalItems ?? fetched.count
             currentStartIndex = fetched.count
             hasMorePages = fetched.count == pageSize && currentStartIndex < totalItems
-        } catch let apiError as BookAPIError {
-            errorMessage = apiError.localizedDescription
-            if case .rateLimited = apiError {
-                isRateLimitedError = true
-            }
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -133,17 +122,6 @@ final class BookSearchViewModel: ObservableObject {
         }
 
         isLoadingMore = false
-    }
-
-    /// Перемикає Demo-режим і одразу перезапускає поточний пошук (корисно при HTTP 429)
-    func switchToDemoModeAndRetry() async {
-        BookAPIConfig.isDemoModeEnabled = true
-        isDemoMode = true
-        await searchBooks(customQuery: lastSubmittedQuery.isEmpty ? "Swift" : lastSubmittedQuery)
-    }
-
-    func refreshDemoFlag() {
-        isDemoMode = BookAPIConfig.isDemoModeEnabled
     }
 
     private func saveRecentSearch(_ query: String) {

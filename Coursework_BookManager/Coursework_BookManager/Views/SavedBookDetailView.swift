@@ -114,20 +114,12 @@ struct SavedBookDetailView: View {
                         }
                     }
 
-                    if !isCameraAvailable {
-                        Button("Створити тестову фото-нотатку (Simulator)") {
-                            let sampleImage = SampleBookNoteGenerator.createSampleNoteImage(bookTitle: book.title)
-                            noteCaptionInput = ""
-                            pendingCapturedPhoto = CapturedPhotoItem(image: sampleImage)
-                        }
-                    }
-
                     Button("Скасувати", role: .cancel) {}
                 } message: {
                     Text(
                         isCameraAvailable
                         ? "Сфотографуйте сторінку або цитату з книги."
-                        : "Камера недоступна в iOS Simulator: ви можете обрати зображення з галереї або згенерувати тестову фото-нотатку."
+                        : "Камера недоступна в iOS Simulator — оберіть зображення з фотогалереї."
                     )
                 }
                 .sheet(item: $activePickerSource) { pickerItem in

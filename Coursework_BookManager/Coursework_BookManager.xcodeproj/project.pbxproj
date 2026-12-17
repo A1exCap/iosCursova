@@ -12,7 +12,6 @@
 		D670DDBD527D91D8BAE308A2 /* SavedBookModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9E2BB73415DDEF02343F16 /* SavedBookModels.swift */; };
 		E57CCBFB79DD4F7F5B94DFE3 /* BookAPIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4689F2D26D0B3CB7320FF0 /* BookAPIError.swift */; };
 		197C82F9452995540ADB5F34 /* BookAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD1CCF466943B2A096447D0F /* BookAPIService.swift */; };
-		EC47CBD1335953F808F7C63A /* MockBooksData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D36FF58E28314896BD7EA9B /* MockBooksData.swift */; };
 		40A7B3E41B096F92933D379C /* ReadingListStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3E672386E37369292C01A7 /* ReadingListStorageService.swift */; };
 		83128C46FA8AFAD08D81EC47 /* BookSearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9CDA82CF780268ED40C006A /* BookSearchViewModel.swift */; };
 		87D0564DA429782FE193CA0C /* ReadingListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AE729B8E4AF68D8701246B9 /* ReadingListViewModel.swift */; };
@@ -35,7 +34,6 @@
 		BA9E2BB73415DDEF02343F16 /* SavedBookModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SavedBookModels.swift"; sourceTree = "<group>"; };
 		DE4689F2D26D0B3CB7320FF0 /* BookAPIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BookAPIError.swift"; sourceTree = "<group>"; };
 		BD1CCF466943B2A096447D0F /* BookAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BookAPIService.swift"; sourceTree = "<group>"; };
-		7D36FF58E28314896BD7EA9B /* MockBooksData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MockBooksData.swift"; sourceTree = "<group>"; };
 		CA3E672386E37369292C01A7 /* ReadingListStorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReadingListStorageService.swift"; sourceTree = "<group>"; };
 		D9CDA82CF780268ED40C006A /* BookSearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BookSearchViewModel.swift"; sourceTree = "<group>"; };
 		4AE729B8E4AF68D8701246B9 /* ReadingListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReadingListViewModel.swift"; sourceTree = "<group>"; };
@@ -109,7 +107,6 @@
 			children = (
 				DE4689F2D26D0B3CB7320FF0 /* BookAPIError.swift */,
 				BD1CCF466943B2A096447D0F /* BookAPIService.swift */,
-				7D36FF58E28314896BD7EA9B /* MockBooksData.swift */,
 				CA3E672386E37369292C01A7 /* ReadingListStorageService.swift */,
 			);
 			path = "Services";
@@ -216,7 +213,6 @@
 				D670DDBD527D91D8BAE308A2 /* SavedBookModels.swift in Sources */,
 				E57CCBFB79DD4F7F5B94DFE3 /* BookAPIError.swift in Sources */,
 				197C82F9452995540ADB5F34 /* BookAPIService.swift in Sources */,
-				EC47CBD1335953F808F7C63A /* MockBooksData.swift in Sources */,
 				40A7B3E41B096F92933D379C /* ReadingListStorageService.swift in Sources */,
 				83128C46FA8AFAD08D81EC47 /* BookSearchViewModel.swift in Sources */,
 				87D0564DA429782FE193CA0C /* ReadingListViewModel.swift in Sources */,

@@ -12,7 +12,7 @@ struct BookSearchView: View {
         "Swift Programming",
         "Stephen King",
         "Dune",
-        "C# .NET",
+        "Harry Potter",
         "Кобзар"
     ]
 
@@ -20,9 +20,6 @@ struct BookSearchView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    // Індикатор режиму роботи (Live Google Books API або Demo)
-                    modeHeaderCard
-
                     // Основна картка пошукового запиту
                     VStack(alignment: .leading, spacing: 14) {
                         Text("Знайдіть книгу в Google Books")
@@ -157,36 +154,12 @@ struct BookSearchView: View {
                 }
             }
             .sheet(isPresented: $isShowingSettings) {
-                SettingsSheetView {
-                    viewModel.refreshDemoFlag()
-                }
+                SettingsSheetView()
             }
             .navigationDestination(isPresented: $isShowingResults) {
                 BookResultsView(viewModel: viewModel)
             }
         }
-    }
-
-    private var modeHeaderCard: some View {
-        HStack(spacing: 10) {
-            Image(systemName: viewModel.isDemoMode ? "internaldrive.fill" : "network")
-                .foregroundColor(viewModel.isDemoMode ? .orange : .blue)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(viewModel.isDemoMode ? "Режим Demo-даних" : "Google Books API (/volumes)")
-                    .font(.subheadline.bold())
-                Text(
-                    viewModel.isDemoMode
-                    ? "Використовується вбудований JSON-каталог для офлайн-перевірки"
-                    : "Пошук виконується через відкритий REST API Google Books"
-                )
-                .font(.caption)
-                .foregroundColor(.secondary)
-            }
-            Spacer()
-        }
-        .padding(12)
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 
     private func triggerSearch(query: String?) {

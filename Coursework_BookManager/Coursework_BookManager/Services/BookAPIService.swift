@@ -4,17 +4,11 @@ import Foundation
 enum BookAPIConfig {
     static let baseURL = "https://www.googleapis.com/books/v1/volumes"
     private static let apiKeyStorageKey = "google_books_api_key"
-    private static let demoModeStorageKey = "google_books_demo_mode"
 
-    /// Опціональний ключ Google Books API (працює і без нього, але з ключем ліміт запитів вищий)
+    /// Опціональний ключ Google Books API (публічний пошук працює і без нього, але з ключем ліміт запитів вищий)
     static var apiKey: String {
         get { UserDefaults.standard.string(forKey: apiKeyStorageKey) ?? "" }
         set { UserDefaults.standard.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: apiKeyStorageKey) }
-    }
-
-    static var isDemoModeEnabled: Bool {
-        get { UserDefaults.standard.bool(forKey: demoModeStorageKey) }
-        set { UserDefaults.standard.set(newValue, forKey: demoModeStorageKey) }
     }
 }
 
@@ -37,10 +31,6 @@ final class BookAPIService: BookAPIServiceProtocol {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
             throw BookAPIError.emptyQuery
-        }
-
-        if BookAPIConfig.isDemoModeEnabled {
-            return try MockBooksData.search(query: trimmed, startIndex: startIndex, maxResults: maxResults)
         }
 
         var components = URLComponents(string: BookAPIConfig.baseURL)

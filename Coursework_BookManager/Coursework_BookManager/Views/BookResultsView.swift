@@ -87,19 +87,10 @@ struct BookResultsView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
 
-            HStack(spacing: 12) {
-                Button("Повторити") {
-                    Task { await viewModel.searchBooks() }
-                }
-                .buttonStyle(.borderedProminent)
-
-                if viewModel.isRateLimitedError || !viewModel.isDemoMode {
-                    Button("Demo-дані") {
-                        Task { await viewModel.switchToDemoModeAndRetry() }
-                    }
-                    .buttonStyle(.bordered)
-                }
+            Button("Повторити") {
+                Task { await viewModel.searchBooks() }
             }
+            .buttonStyle(.borderedProminent)
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)

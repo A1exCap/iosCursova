@@ -1,24 +1,13 @@
 import SwiftUI
 
-/// Екран налаштувань Google Books API (опціональний API Key та перемикач Demo-режиму)
+/// Екран налаштувань Google Books API (опціональний API Key)
 struct SettingsSheetView: View {
     @Environment(\.dismiss) private var dismiss
-
     @State private var apiKey: String = BookAPIConfig.apiKey
-    @State private var useDemoMode: Bool = BookAPIConfig.isDemoModeEnabled
-
-    let onSave: () -> Void
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Джерело даних") {
-                    Toggle("Використовувати Demo-каталог", isOn: $useDemoMode)
-                    Text("У звичайному режимі додаток звертається до Google Books API (/volumes). Якщо API тимчасово обмежує запити (HTTP 429) або немає інтернету, увімкніть Demo-каталог.")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-
                 Section("Google Books API Key (опційно)") {
                     SecureField("Вставте API Key, якщо є", text: $apiKey)
                         .textInputAutocapitalization(.never)
@@ -39,8 +28,6 @@ struct SettingsSheetView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Зберегти") {
                         BookAPIConfig.apiKey = apiKey
-                        BookAPIConfig.isDemoModeEnabled = useDemoMode
-                        onSave()
                         dismiss()
                     }
                 }
