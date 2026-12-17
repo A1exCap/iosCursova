@@ -11,9 +11,8 @@ enum SpotifyConfig {
     private static let clientSecretKey = "spotify_client_secret"
     private static let demoModeKey = "spotify_use_demo_mode"
 
-    // TODO: Ви можете вписати власні ключі з https://developer.spotify.com/dashboard прямо сюди або ввести їх у Налаштуваннях додатку
-    private static let defaultClientID = ""
-    private static let defaultClientSecret = ""
+    private static let defaultClientID = "850cef84054c427e8cb297556bd2890c"
+    private static let defaultClientSecret = "dcad3c077ed54cf091354ea1b6f3b555"
 
     static var clientID: String {
         get {
