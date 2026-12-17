@@ -53,7 +53,7 @@ struct SpotifySearchResponse: Codable {
     let playlists: SpotifyPagingObject<SpotifyPlaylist>?
 }
 
-/// Універсальний контейнер пагінації Spotify (`Generic`, аналог `PagedResult<T>` у C#).
+/// Універсальний контейнер пагінації Spotify (`Generic`).
 /// Використовуємо `[T?]`, оскільки Spotify API може повертати `null` елементи всередині масиву `playlists.items`.
 struct SpotifyPagingObject<T: Codable>: Codable {
     let href: String?

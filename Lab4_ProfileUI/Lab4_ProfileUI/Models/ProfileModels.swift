@@ -49,7 +49,7 @@ enum AvailabilityStatus: String {
 // MARK: - Структури (Structs — типи-значення / Value Types)
 
 /// Окрема навичка розробника.
-/// Протокол `Identifiable` (аналог наявності унікального ключа ID) дозволяє SwiftUI-циклу `ForEach` розрізняти елементи.
+/// Протокол `Identifiable` забезпечує унікальний ідентифікатор елементів для циклу `ForEach` у SwiftUI.
 struct SkillItem: Identifiable {
     let id = UUID()
     let name: String
@@ -69,7 +69,7 @@ struct DeveloperProfile {
     let status: AvailabilityStatus
     let bio: String
 
-    // Опціональні значення (`String?` — аналог `string?` у C# nullable reference types)
+    // Опціональні значення (`String?`) для безпечного розпакування nil-значень
     let telegramHandle: String?
     let githubUsername: String?
     let websiteURL: String?

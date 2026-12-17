@@ -1,7 +1,7 @@
 import Foundation
 
 /// ViewModel у патерні MVVM для управління пошуком та відображенням музичного контенту Spotify.
-/// Протокол `ObservableObject` та `@Published` — аналог `INotifyPropertyChanged` у C# (WPF / MAUI).
+/// Протокол `ObservableObject` та `@Published` автоматично повідомляють SwiftUI про зміну даних.
 /// Атрибут `@MainActor` гарантує, що всі оновлення UI-стану відбуваються в головному потоці.
 @MainActor
 final class SpotifySearchViewModel: ObservableObject {

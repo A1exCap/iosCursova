@@ -1,7 +1,7 @@
 import Foundation
 
 /// Типізовані помилки мережевого шару для роботи зі Spotify Web API.
-/// Реалізує протокол `LocalizedError` (аналог кастомних класів Exception у C#).
+/// Реалізує протокол `LocalizedError` для надання зрозумілого опису помилки користувачеві.
 enum SpotifyError: LocalizedError {
     case invalidURL
     case missingCredentials

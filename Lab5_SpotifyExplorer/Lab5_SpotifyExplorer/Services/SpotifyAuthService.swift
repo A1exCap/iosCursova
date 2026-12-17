@@ -1,6 +1,6 @@
 import Foundation
 
-/// Контракт сервісу авторизації (аналог інтерфейсу `ISpotifyAuthService` у C#)
+/// Контракт сервісу авторизації Spotify Web API
 protocol SpotifyAuthServiceProtocol {
     func getValidAccessToken() async throws -> String
     func invalidateToken()

@@ -24,10 +24,16 @@ struct SettingsView: View {
                     TextField("Client ID", text: $clientID)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .onChange(of: clientID) { _, _ in
+                            autoDisableDemoIfCredentialsPresent()
+                        }
 
                     SecureField("Client Secret", text: $clientSecret)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .onChange(of: clientSecret) { _, _ in
+                            autoDisableDemoIfCredentialsPresent()
+                        }
                 }
 
                 Section("Як отримати ключі") {
@@ -54,6 +60,14 @@ struct SettingsView: View {
                     }
                 }
             }
+        }
+    }
+
+    private func autoDisableDemoIfCredentialsPresent() {
+        let hasID = !clientID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let hasSecret = !clientSecret.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        if hasID && hasSecret {
+            useDemoMode = false
         }
     }
 }

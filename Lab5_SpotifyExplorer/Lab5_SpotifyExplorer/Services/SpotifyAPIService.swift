@@ -1,7 +1,6 @@
 import Foundation
 
 /// Контракт Data Layer для взаємодії зі Spotify Web API.
-/// Аналог репозиторію / API-клієнта (`ISpotifyApiService`) у C#.
 protocol SpotifyAPIServiceProtocol {
     func search(query: String, filter: SpotifySearchFilter, limit: Int) async throws -> SpotifySearchResponse
     func fetchAlbumTracks(albumID: String) async throws -> [SpotifySimplifiedTrack]
@@ -85,9 +84,9 @@ final class SpotifyAPIService: SpotifyAPIServiceProtocol {
         return paging.validItems
     }
 
-    // MARK: - Приватний універсальний метод для HTTP GET запитів (аналог HttpClient.GetFromJsonAsync<T>)
+    // MARK: - Приватний універсальний метод для HTTP GET запитів
 
-    /// Виконує авторизований запит через `URLSession.shared.data(for:)` (сучасний async/await аналог `dataTask`),
+    /// Виконує авторизований запит через `URLSession.shared.data(for:)` (сучасний async/await варіант `dataTask`),
     /// автоматично підставляє Bearer-токен та оновлює його при 401 Unauthorized.
     private func performAuthorizedGET<T: Decodable>(url: URL, responseType: T.Type, retryOnUnauthorized: Bool = true) async throws -> T {
         let token = try await authService.getValidAccessToken()
