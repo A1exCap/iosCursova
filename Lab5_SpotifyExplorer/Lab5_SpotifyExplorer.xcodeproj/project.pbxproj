@@ -1,0 +1,322 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CD19DAA172DAF079590CF790 /* Lab5_SpotifyExplorerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE71B6683223CB3A0626599B /* Lab5_SpotifyExplorerApp.swift */; };
+		DCFA920BBD4DAA9BEFF9DBB4 /* SpotifyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04A31EB2F81E842F61E2FAD3 /* SpotifyModels.swift */; };
+		D50B28EB404A3A81BA8D715C /* MockSpotifyData.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6D49FAF35D36FB300351D0E /* MockSpotifyData.swift */; };
+		C52C22EBD33CA8652BD35F13 /* SpotifyAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5DFE44692FF459C40BB47E2 /* SpotifyAPIService.swift */; };
+		590FB8FEDAA615696F49B559 /* SpotifyAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB7A0FAB474E2F304D676423 /* SpotifyAuthService.swift */; };
+		9324FB91A1588C80D8148081 /* SpotifyConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61F338FA8574003A664EF8F /* SpotifyConfig.swift */; };
+		473698865B287C69EB238F97 /* SpotifyError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17603DA8486E81E3F3ADFFAC /* SpotifyError.swift */; };
+		2FDAB8200B6CF5C90A2C9D61 /* SpotifySearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BED8F7F0D903D1C29206DBF /* SpotifySearchViewModel.swift */; };
+		C14A125E51C67D9A6DB0998F /* AlbumDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D76F01682FE4CFADB7C5A9 /* AlbumDetailView.swift */; };
+		49A7AED7F649A5B06249D3FA /* ArtistDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C4F686CF61E02FFEB89C09C /* ArtistDetailView.swift */; };
+		58D1A5B5080424FE362959B8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2527DD68AC67FDD4B311FAD5 /* ContentView.swift */; };
+		22894A9DE8FAE189B0AF21DB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524DECF9EB76DCA8BAEFF5D7 /* SettingsView.swift */; };
+		A90CFFA04EDC0D0FE2A452B3 /* SpotifyArtworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF68749509F00F03B350A37F /* SpotifyArtworkView.swift */; };
+		1D6C3AD74A67B695ED79E1F6 /* TrackDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72AE3E53CCAD93AB9382FAAD /* TrackDetailView.swift */; };
+		6429A0B1D919BEA16FC4AF83 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F65A01E29A2E84363D1C4525 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		FE71B6683223CB3A0626599B /* Lab5_SpotifyExplorerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Lab5_SpotifyExplorerApp.swift"; sourceTree = "<group>"; };
+		04A31EB2F81E842F61E2FAD3 /* SpotifyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyModels.swift"; sourceTree = "<group>"; };
+		E6D49FAF35D36FB300351D0E /* MockSpotifyData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MockSpotifyData.swift"; sourceTree = "<group>"; };
+		A5DFE44692FF459C40BB47E2 /* SpotifyAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyAPIService.swift"; sourceTree = "<group>"; };
+		DB7A0FAB474E2F304D676423 /* SpotifyAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyAuthService.swift"; sourceTree = "<group>"; };
+		A61F338FA8574003A664EF8F /* SpotifyConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyConfig.swift"; sourceTree = "<group>"; };
+		17603DA8486E81E3F3ADFFAC /* SpotifyError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyError.swift"; sourceTree = "<group>"; };
+		3BED8F7F0D903D1C29206DBF /* SpotifySearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifySearchViewModel.swift"; sourceTree = "<group>"; };
+		41D76F01682FE4CFADB7C5A9 /* AlbumDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AlbumDetailView.swift"; sourceTree = "<group>"; };
+		0C4F686CF61E02FFEB89C09C /* ArtistDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ArtistDetailView.swift"; sourceTree = "<group>"; };
+		2527DD68AC67FDD4B311FAD5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView.swift"; sourceTree = "<group>"; };
+		524DECF9EB76DCA8BAEFF5D7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsView.swift"; sourceTree = "<group>"; };
+		EF68749509F00F03B350A37F /* SpotifyArtworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyArtworkView.swift"; sourceTree = "<group>"; };
+		72AE3E53CCAD93AB9382FAAD /* TrackDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrackDetailView.swift"; sourceTree = "<group>"; };
+		F65A01E29A2E84363D1C4525 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		649321A5132B2175F200FC19 /* Lab5_SpotifyExplorer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Lab5_SpotifyExplorer.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		676C8F61FCDA766786F52F5B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8BE5BAA41A304D07DCDAB822 = {
+			isa = PBXGroup;
+			children = (
+				78DE38B90212F9A4083573C3 /* Lab5_SpotifyExplorer */,
+				C0DCC396100081185238CC71 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C0DCC396100081185238CC71 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				649321A5132B2175F200FC19 /* Lab5_SpotifyExplorer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		78DE38B90212F9A4083573C3 /* Lab5_SpotifyExplorer */ = {
+			isa = PBXGroup;
+			children = (
+				DF3BE9CC3CE7CBC1FFC58906 /* Models */,
+				B54B40C86C07CC47B98BFE9E /* Services */,
+				241741F56B595913BC7B0CA9 /* ViewModels */,
+				1676DCCBEC6EA16259AE1FBF /* Views */,
+				FE71B6683223CB3A0626599B /* Lab5_SpotifyExplorerApp.swift */,
+				F65A01E29A2E84363D1C4525 /* Assets.xcassets */,
+			);
+			path = "Lab5_SpotifyExplorer";
+			sourceTree = "<group>";
+		};
+		DF3BE9CC3CE7CBC1FFC58906 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				04A31EB2F81E842F61E2FAD3 /* SpotifyModels.swift */,
+			);
+			path = "Models";
+			sourceTree = "<group>";
+		};
+		B54B40C86C07CC47B98BFE9E /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E6D49FAF35D36FB300351D0E /* MockSpotifyData.swift */,
+				A5DFE44692FF459C40BB47E2 /* SpotifyAPIService.swift */,
+				DB7A0FAB474E2F304D676423 /* SpotifyAuthService.swift */,
+				A61F338FA8574003A664EF8F /* SpotifyConfig.swift */,
+				17603DA8486E81E3F3ADFFAC /* SpotifyError.swift */,
+			);
+			path = "Services";
+			sourceTree = "<group>";
+		};
+		241741F56B595913BC7B0CA9 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				3BED8F7F0D903D1C29206DBF /* SpotifySearchViewModel.swift */,
+			);
+			path = "ViewModels";
+			sourceTree = "<group>";
+		};
+		1676DCCBEC6EA16259AE1FBF /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				41D76F01682FE4CFADB7C5A9 /* AlbumDetailView.swift */,
+				0C4F686CF61E02FFEB89C09C /* ArtistDetailView.swift */,
+				2527DD68AC67FDD4B311FAD5 /* ContentView.swift */,
+				524DECF9EB76DCA8BAEFF5D7 /* SettingsView.swift */,
+				EF68749509F00F03B350A37F /* SpotifyArtworkView.swift */,
+				72AE3E53CCAD93AB9382FAAD /* TrackDetailView.swift */,
+			);
+			path = "Views";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F860D2F018332364F4DA74C8 /* Lab5_SpotifyExplorer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5984919CE5A4BA4F13A1CB54 /* Build configuration list for PBXNativeTarget "Lab5_SpotifyExplorer" */;
+			buildPhases = (
+				730715F792C41EF3A7DCB477 /* Sources */,
+				676C8F61FCDA766786F52F5B /* Frameworks */,
+				C72E886D3F572267517DDB58 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Lab5_SpotifyExplorer";
+			productName = "Lab5_SpotifyExplorer";
+			productReference = 649321A5132B2175F200FC19 /* Lab5_SpotifyExplorer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CB4AB9E946CA33F29F48C9B1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					F860D2F018332364F4DA74C8 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = B6AC634C14245FF69A2098B7 /* Build configuration list for PBXProject "Lab5_SpotifyExplorer" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				uk,
+				Base,
+			);
+			mainGroup = 8BE5BAA41A304D07DCDAB822;
+			productRefGroup = C0DCC396100081185238CC71 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F860D2F018332364F4DA74C8 /* Lab5_SpotifyExplorer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C72E886D3F572267517DDB58 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6429A0B1D919BEA16FC4AF83 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		730715F792C41EF3A7DCB477 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD19DAA172DAF079590CF790 /* Lab5_SpotifyExplorerApp.swift in Sources */,
+				DCFA920BBD4DAA9BEFF9DBB4 /* SpotifyModels.swift in Sources */,
+				D50B28EB404A3A81BA8D715C /* MockSpotifyData.swift in Sources */,
+				C52C22EBD33CA8652BD35F13 /* SpotifyAPIService.swift in Sources */,
+				590FB8FEDAA615696F49B559 /* SpotifyAuthService.swift in Sources */,
+				9324FB91A1588C80D8148081 /* SpotifyConfig.swift in Sources */,
+				473698865B287C69EB238F97 /* SpotifyError.swift in Sources */,
+				2FDAB8200B6CF5C90A2C9D61 /* SpotifySearchViewModel.swift in Sources */,
+				C14A125E51C67D9A6DB0998F /* AlbumDetailView.swift in Sources */,
+				49A7AED7F649A5B06249D3FA /* ArtistDetailView.swift in Sources */,
+				58D1A5B5080424FE362959B8 /* ContentView.swift in Sources */,
+				22894A9DE8FAE189B0AF21DB /* SettingsView.swift in Sources */,
+				A90CFFA04EDC0D0FE2A452B3 /* SpotifyArtworkView.swift in Sources */,
+				1D6C3AD74A67B695ED79E1F6 /* TrackDetailView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		ED83B8D292FE657613E56468 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		0A5C4CFC7D15FAC73AAD5396 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3752B76027E93AE8F80119C4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.student.lab5spotifyexplorer";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D5C461EDC49B94E88A142A44 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.student.lab5spotifyexplorer";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B6AC634C14245FF69A2098B7 /* Build configuration list for PBXProject "Lab5_SpotifyExplorer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED83B8D292FE657613E56468 /* Debug */,
+				0A5C4CFC7D15FAC73AAD5396 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5984919CE5A4BA4F13A1CB54 /* Build configuration list for PBXNativeTarget "Lab5_SpotifyExplorer" */ = {
+			isa = XCBuildConfigurationList;
+			buildConfigurations = (
+				3752B76027E93AE8F80119C4 /* Debug */,
+				D5C461EDC49B94E88A142A44 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CB4AB9E946CA33F29F48C9B1 /* Project object */;
+}

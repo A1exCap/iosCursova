@@ -1,0 +1,22 @@
+# Xcode & Swift
+*.xcuserstate
+xcuserdata/
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.moved-aside
+*.hmap
+*.xccheckout
+*.xcscmblueprint
+*.playground/Contents.xcplaygroundpage/xcuserdata/
+.swiftpm/
+
+# macOS & Windows OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+~$*.docx
