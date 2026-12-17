@@ -58,7 +58,6 @@ struct SkillItem: Identifiable {
 }
 
 /// Головна структура з інформацією про студента/розробника.
-/// TODO: Перед захистом замініть значення в `DeveloperProfile.current` на свої реальні дані!
 struct DeveloperProfile {
     let fullName: String
     let specialization: String
@@ -78,16 +77,16 @@ struct DeveloperProfile {
 
     /// Готовий профіль для відображення на екрані
     static let current = DeveloperProfile(
-        fullName: "Олександр Коваленко", // TODO: Вкажіть своє ім'я та прізвище
+        fullName: "Олексій Мулька",
         specialization: "C# / .NET Developer • Вивчаю Swift та SwiftUI",
-        university: "Факультет інформаційних технологій", // TODO: Вкажіть свій ВНЗ / факультет
-        groupName: "Група ІПЗ-31", // TODO: Вкажіть свою групу
-        city: "Київ, Україна",
-        experienceYears: 1.5,
+        university: "НЛТУ України • ФКН, кафедра ІПЗ",
+        groupName: "Група ІПЗ-31",
+        city: "Львів, Україна",
+        experienceYears: 0.5,
         status: .openToOffers,
         bio: "Розробляю веб- та десктопні сервіси на C# (.NET, ASP.NET Core, Entity Framework). Зараз активно опановую екосистему Apple, декларативну верстку у SwiftUI та побудову мобільних клієнтів під iOS.",
-        telegramHandle: "@dev_csharp_swift",
-        githubUsername: "github.com/csharp-to-swift",
+        telegramHandle: "@A1ex47",
+        githubUsername: "github.com/A1exCap",
         websiteURL: nil, // Навмисно nil для демонстрації безпечної роботи з опціоналами (Optional)
         skills: [
             SkillItem(name: "C# / .NET 8", category: .backend, proficiencyPercent: 90),
