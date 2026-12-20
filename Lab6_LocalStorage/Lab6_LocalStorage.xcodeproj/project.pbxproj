@@ -1,0 +1,346 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A6BF00010001000100000001 /* Lab6_LocalStorageApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000001 /* Lab6_LocalStorageApp.swift */; };
+		A6BF00010001000100000002 /* AppearanceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000002 /* AppearanceModels.swift */; };
+		A6BF00010001000100000003 /* LocalMusicCacheModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000003 /* LocalMusicCacheModels.swift */; };
+		A6BF00010001000100000004 /* SpotifyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000004 /* SpotifyModels.swift */; };
+		A6BF00010001000100000005 /* AppearanceSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000005 /* AppearanceSettingsStore.swift */; };
+		A6BF00010001000100000006 /* LocalMusicStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000006 /* LocalMusicStorageService.swift */; };
+		A6BF00010001000100000007 /* SpotifyAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000007 /* SpotifyAPIService.swift */; };
+		A6BF00010001000100000008 /* SpotifyAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000008 /* SpotifyAuthService.swift */; };
+		A6BF00010001000100000009 /* SpotifyConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000009 /* SpotifyConfig.swift */; };
+		A6BF00010001000100000010 /* SpotifyError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000010 /* SpotifyError.swift */; };
+		A6BF00010001000100000011 /* SavedTracksViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000011 /* SavedTracksViewModel.swift */; };
+		A6BF00010001000100000012 /* SpotifySearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000012 /* SpotifySearchViewModel.swift */; };
+		A6BF00010001000100000013 /* AlbumDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000013 /* AlbumDetailView.swift */; };
+		A6BF00010001000100000014 /* ArtistDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000014 /* ArtistDetailView.swift */; };
+		A6BF00010001000100000015 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000015 /* MainTabView.swift */; };
+		A6BF00010001000100000016 /* SavedTracksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000016 /* SavedTracksView.swift */; };
+		A6BF00010001000100000017 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000017 /* SettingsView.swift */; };
+		A6BF00010001000100000018 /* SpotifyArtworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000018 /* SpotifyArtworkView.swift */; };
+		A6BF00010001000100000019 /* SpotifyCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000019 /* SpotifyCatalogView.swift */; };
+		A6BF00010001000100000020 /* TrackDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000020 /* TrackDetailView.swift */; };
+		A6BF00010001000100000021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A6F000010001000100000021 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A6F000010001000100000001 /* Lab6_LocalStorageApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Lab6_LocalStorageApp.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000002 /* AppearanceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppearanceModels.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000003 /* LocalMusicCacheModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LocalMusicCacheModels.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000004 /* SpotifyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyModels.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000005 /* AppearanceSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppearanceSettingsStore.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000006 /* LocalMusicStorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LocalMusicStorageService.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000007 /* SpotifyAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyAPIService.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000008 /* SpotifyAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyAuthService.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000009 /* SpotifyConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyConfig.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000010 /* SpotifyError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyError.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000011 /* SavedTracksViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SavedTracksViewModel.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000012 /* SpotifySearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifySearchViewModel.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000013 /* AlbumDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AlbumDetailView.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000014 /* ArtistDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ArtistDetailView.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000015 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MainTabView.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000016 /* SavedTracksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SavedTracksView.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000017 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsView.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000018 /* SpotifyArtworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyArtworkView.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000019 /* SpotifyCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpotifyCatalogView.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000020 /* TrackDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrackDetailView.swift"; sourceTree = "<group>"; };
+		A6F000010001000100000021 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A6F000010001000100000099 /* Lab6_LocalStorage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Lab6_LocalStorage.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A6FB00010001000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A6C000010001000100000001 = {
+			isa = PBXGroup;
+			children = (
+				A6C000010001000100000003 /* Lab6_LocalStorage */,
+				A6C000010001000100000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A6C000010001000100000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A6F000010001000100000099 /* Lab6_LocalStorage.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A6C000010001000100000003 /* Lab6_LocalStorage */ = {
+			isa = PBXGroup;
+			children = (
+				A6C000010001000100000004 /* Models */,
+				A6C000010001000100000005 /* Services */,
+				A6C000010001000100000006 /* ViewModels */,
+				A6C000010001000100000007 /* Views */,
+				A6F000010001000100000001 /* Lab6_LocalStorageApp.swift */,
+				A6F000010001000100000021 /* Assets.xcassets */,
+			);
+			path = "Lab6_LocalStorage";
+			sourceTree = "<group>";
+		};
+		A6C000010001000100000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A6F000010001000100000002 /* AppearanceModels.swift */,
+				A6F000010001000100000003 /* LocalMusicCacheModels.swift */,
+				A6F000010001000100000004 /* SpotifyModels.swift */,
+			);
+			path = "Models";
+			sourceTree = "<group>";
+		};
+		A6C000010001000100000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A6F000010001000100000005 /* AppearanceSettingsStore.swift */,
+				A6F000010001000100000006 /* LocalMusicStorageService.swift */,
+				A6F000010001000100000007 /* SpotifyAPIService.swift */,
+				A6F000010001000100000008 /* SpotifyAuthService.swift */,
+				A6F000010001000100000009 /* SpotifyConfig.swift */,
+				A6F000010001000100000010 /* SpotifyError.swift */,
+			);
+			path = "Services";
+			sourceTree = "<group>";
+		};
+		A6C000010001000100000006 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				A6F000010001000100000011 /* SavedTracksViewModel.swift */,
+				A6F000010001000100000012 /* SpotifySearchViewModel.swift */,
+			);
+			path = "ViewModels";
+			sourceTree = "<group>";
+		};
+		A6C000010001000100000007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A6F000010001000100000013 /* AlbumDetailView.swift */,
+				A6F000010001000100000014 /* ArtistDetailView.swift */,
+				A6F000010001000100000015 /* MainTabView.swift */,
+				A6F000010001000100000016 /* SavedTracksView.swift */,
+				A6F000010001000100000017 /* SettingsView.swift */,
+				A6F000010001000100000018 /* SpotifyArtworkView.swift */,
+				A6F000010001000100000019 /* SpotifyCatalogView.swift */,
+				A6F000010001000100000020 /* TrackDetailView.swift */,
+			);
+			path = "Views";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A6E000010001000100000001 /* Lab6_LocalStorage */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6AA00010001000100000002 /* Build configuration list for PBXNativeTarget "Lab6_LocalStorage" */;
+			buildPhases = (
+				A6D000010001000100000001 /* Sources */,
+				A6FB00010001000100000001 /* Frameworks */,
+				A6EB00010001000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Lab6_LocalStorage";
+			productName = "Lab6_LocalStorage";
+			productReference = A6F000010001000100000099 /* Lab6_LocalStorage.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A6A000010001000100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					A6E000010001000100000001 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = A6AA00010001000100000001 /* Build configuration list for PBXProject "Lab6_LocalStorage" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				uk,
+				Base,
+			);
+			mainGroup = A6C000010001000100000001;
+			productRefGroup = A6C000010001000100000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A6E000010001000100000001 /* Lab6_LocalStorage */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A6EB00010001000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A6BF00010001000100000021 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A6D000010001000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A6BF00010001000100000001 /* Lab6_LocalStorageApp.swift in Sources */,
+				A6BF00010001000100000002 /* AppearanceModels.swift in Sources */,
+				A6BF00010001000100000003 /* LocalMusicCacheModels.swift in Sources */,
+				A6BF00010001000100000004 /* SpotifyModels.swift in Sources */,
+				A6BF00010001000100000005 /* AppearanceSettingsStore.swift in Sources */,
+				A6BF00010001000100000006 /* LocalMusicStorageService.swift in Sources */,
+				A6BF00010001000100000007 /* SpotifyAPIService.swift in Sources */,
+				A6BF00010001000100000008 /* SpotifyAuthService.swift in Sources */,
+				A6BF00010001000100000009 /* SpotifyConfig.swift in Sources */,
+				A6BF00010001000100000010 /* SpotifyError.swift in Sources */,
+				A6BF00010001000100000011 /* SavedTracksViewModel.swift in Sources */,
+				A6BF00010001000100000012 /* SpotifySearchViewModel.swift in Sources */,
+				A6BF00010001000100000013 /* AlbumDetailView.swift in Sources */,
+				A6BF00010001000100000014 /* ArtistDetailView.swift in Sources */,
+				A6BF00010001000100000015 /* MainTabView.swift in Sources */,
+				A6BF00010001000100000016 /* SavedTracksView.swift in Sources */,
+				A6BF00010001000100000017 /* SettingsView.swift in Sources */,
+				A6BF00010001000100000018 /* SpotifyArtworkView.swift in Sources */,
+				A6BF00010001000100000019 /* SpotifyCatalogView.swift in Sources */,
+				A6BF00010001000100000020 /* TrackDetailView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A6BC00010001000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A6BC00010001000100000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A6BC00010001000100000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.student.lab6localstorage";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A6BC00010001000100000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.student.lab6localstorage";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A6AA00010001000100000001 /* Build configuration list for PBXProject "Lab6_LocalStorage" */ = {
+			isa = PBXConfigurationList;
+			buildConfigurations = (
+				A6BC00010001000100000001 /* Debug */,
+				A6BC00010001000100000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A6AA00010001000100000002 /* Build configuration list for PBXNativeTarget "Lab6_LocalStorage" */ = {
+			isa = PBXConfigurationList;
+			buildConfigurations = (
+				A6BC00010001000100000003 /* Debug */,
+				A6BC00010001000100000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A6A000010001000100000001 /* Project object */;
+}

@@ -1,0 +1,266 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A3BF00010001000100000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000001 /* AppDelegate.swift */; };
+		A3BF00010001000100000002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000002 /* SceneDelegate.swift */; };
+		A3BF00010001000100000003 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000003 /* ViewController.swift */; };
+		A3BF00010001000100000004 /* UserQuestionnaire.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000004 /* UserQuestionnaire.swift */; };
+		A3BF00010001000100000005 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000005 /* Main.storyboard */; };
+		A3BF00010001000100000006 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000006 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A3F000010001000100000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppDelegate.swift"; sourceTree = "<group>"; };
+		A3F000010001000100000002 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SceneDelegate.swift"; sourceTree = "<group>"; };
+		A3F000010001000100000003 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ViewController.swift"; sourceTree = "<group>"; };
+		A3F000010001000100000004 /* UserQuestionnaire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UserQuestionnaire.swift"; sourceTree = "<group>"; };
+		A3F000010001000100000005 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Main.storyboard"; sourceTree = "<group>"; };
+		A3F000010001000100000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A3F000010001000100000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A3F000010001000100000099 /* Lab3_Storyboards.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Lab3_Storyboards.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A3FB00010001000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A3C000010001000100000001 = {
+			isa = PBXGroup;
+			children = (
+				A3C000010001000100000003 /* Lab3_Storyboards */,
+				A3C000010001000100000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A3C000010001000100000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A3F000010001000100000099 /* Lab3_Storyboards.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A3C000010001000100000003 /* Lab3_Storyboards */ = {
+			isa = PBXGroup;
+			children = (
+				A3C000010001000100000004 /* Models */,
+				A3F000010001000100000001 /* AppDelegate.swift */,
+				A3F000010001000100000002 /* SceneDelegate.swift */,
+				A3F000010001000100000003 /* ViewController.swift */,
+				A3F000010001000100000005 /* Main.storyboard */,
+				A3F000010001000100000006 /* Assets.xcassets */,
+				A3F000010001000100000007 /* Info.plist */,
+			);
+			path = "Lab3_Storyboards";
+			sourceTree = "<group>";
+		};
+		A3C000010001000100000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A3F000010001000100000004 /* UserQuestionnaire.swift */,
+			);
+			path = "Models";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A3E000010001000100000001 /* Lab3_Storyboards */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3AA00010001000100000002 /* Build configuration list for PBXNativeTarget "Lab3_Storyboards" */;
+			buildPhases = (
+				A3D000010001000100000001 /* Sources */,
+				A3FB00010001000100000001 /* Frameworks */,
+				A3EB00010001000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Lab3_Storyboards";
+			productName = "Lab3_Storyboards";
+			productReference = A3F000010001000100000099 /* Lab3_Storyboards.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A3A000010001000100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					A3E000010001000100000001 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = A3AA00010001000100000001 /* Build configuration list for PBXProject "Lab3_Storyboards" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				uk,
+				Base,
+			);
+			mainGroup = A3C000010001000100000001;
+			productRefGroup = A3C000010001000100000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A3E000010001000100000001 /* Lab3_Storyboards */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A3EB00010001000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3BF00010001000100000005 /* Main.storyboard in Resources */,
+				A3BF00010001000100000006 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A3D000010001000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3BF00010001000100000001 /* AppDelegate.swift in Sources */,
+				A3BF00010001000100000002 /* SceneDelegate.swift in Sources */,
+				A3BF00010001000100000003 /* ViewController.swift in Sources */,
+				A3BF00010001000100000004 /* UserQuestionnaire.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A3BC00010001000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A3BC00010001000100000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A3BC00010001000100000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Lab3_Storyboards/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.student.lab3storyboards";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A3BC00010001000100000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Lab3_Storyboards/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.student.lab3storyboards";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A3AA00010001000100000001 /* Build configuration list for PBXProject "Lab3_Storyboards" */ = {
+			isa = PBXConfigurationList;
+			buildConfigurations = (
+				A3BC00010001000100000001 /* Debug */,
+				A3BC00010001000100000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A3AA00010001000100000002 /* Build configuration list for PBXNativeTarget "Lab3_Storyboards" */ = {
+			isa = PBXConfigurationList;
+			buildConfigurations = (
+				A3BC00010001000100000003 /* Debug */,
+				A3BC00010001000100000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A3A000010001000100000001 /* Project object */;
+}
