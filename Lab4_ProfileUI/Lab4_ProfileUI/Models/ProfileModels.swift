@@ -1,16 +1,11 @@
 import SwiftUI
 
-// MARK: - Перерахування (Enums)
-
-/// Категорія технічних навичок розробника.
-/// У Swift enum може мати сире значення (`String`) та обчислювані властивості (як методи чи switch-мапінг).
 enum SkillCategory: String, CaseIterable {
     case backend = "Backend (C# / .NET)"
     case mobile = "Mobile (SwiftUI)"
     case database = "Бази даних (SQL)"
     case tools = "Інструменти (Git / Docker)"
 
-    /// Колір бейджа для кожної категорії навичок
     var badgeColor: Color {
         switch self {
         case .backend:
@@ -24,7 +19,6 @@ enum SkillCategory: String, CaseIterable {
         }
     }
 
-    /// Системна іконка SF Symbols для кожної категорії
     var iconName: String {
         switch self {
         case .backend:
@@ -39,17 +33,12 @@ enum SkillCategory: String, CaseIterable {
     }
 }
 
-/// Статус зайнятості або готовності до проєктів
 enum AvailabilityStatus: String {
     case openToOffers = "Відкритий до пропозицій"
     case studying = "Навчаюсь і практикуюсь"
     case busy = "Працюю над проєктом"
 }
 
-// MARK: - Структури (Structs — типи-значення / Value Types)
-
-/// Окрема навичка розробника.
-/// Протокол `Identifiable` забезпечує унікальний ідентифікатор елементів для циклу `ForEach` у SwiftUI.
 struct SkillItem: Identifiable {
     let id = UUID()
     let name: String
@@ -57,7 +46,6 @@ struct SkillItem: Identifiable {
     let proficiencyPercent: Int
 }
 
-/// Головна структура з інформацією про студента/розробника.
 struct DeveloperProfile {
     let fullName: String
     let specialization: String
@@ -68,18 +56,16 @@ struct DeveloperProfile {
     let status: AvailabilityStatus
     let bio: String
 
-    // Опціональні значення (`String?`) для безпечного розпакування nil-значень
     let telegramHandle: String?
     let githubUsername: String?
     let websiteURL: String?
 
     let skills: [SkillItem]
 
-    /// Готовий профіль для відображення на екрані
     static let current = DeveloperProfile(
         fullName: "Олексій Мулька",
         specialization: "C# / .NET Developer • Вивчаю Swift та SwiftUI",
-        university: "НЛТУ України • ФКН, кафедра ІПЗ",
+        university: "НЛТУ України, кафедра ІПЗ",
         groupName: "Група ІПЗ-31",
         city: "Львів, Україна",
         experienceYears: 0.5,
@@ -87,7 +73,7 @@ struct DeveloperProfile {
         bio: "Розробляю веб- та десктопні сервіси на C# (.NET, ASP.NET Core, Entity Framework). Зараз активно опановую екосистему Apple, декларативну верстку у SwiftUI та побудову мобільних клієнтів під iOS.",
         telegramHandle: "@A1ex47",
         githubUsername: "github.com/A1exCap",
-        websiteURL: nil, // Навмисно nil для демонстрації безпечної роботи з опціоналами (Optional)
+        websiteURL: nil,
         skills: [
             SkillItem(name: "C# / .NET 8", category: .backend, proficiencyPercent: 90),
             SkillItem(name: "ASP.NET Core API", category: .backend, proficiencyPercent: 85),

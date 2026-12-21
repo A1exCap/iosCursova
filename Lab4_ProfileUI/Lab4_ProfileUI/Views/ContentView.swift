@@ -1,9 +1,6 @@
 import SwiftUI
 import UIKit
 
-/// Головний екран профілю розробника (Лабораторна робота №4).
-/// Використовує декларативний підхід SwiftUI, стеки (`ZStack`, `VStack`, `HStack`),
-/// `Spacer`, а також обов'язкові компоненти (`Image`, `Text`, `TextField`) із модифікаторами.
 struct ContentView: View {
     private let profile = DeveloperProfile.current
     private var formatter: ProfileFormatter { ProfileFormatter(profile: profile) }
@@ -87,8 +84,6 @@ struct ContentView: View {
         .padding(.top, 8)
     }
 
-    // MARK: - 2. Персональна інформація (VStack + HStack + Spacer + alignmentGuide)
-
     private var personalInfoSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center) {
@@ -147,8 +142,6 @@ struct ContentView: View {
         .background(Color(uiColor: .secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 14))
     }
-
-    // MARK: - 3. Секція "Про мене" та Контакти
 
     private var aboutAndContactsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -210,8 +203,6 @@ struct ContentView: View {
         }
     }
 
-    // MARK: - 4. Технічні навички (VStack + HStack + ZStack прогрес-бар)
-
     private var skillsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -261,8 +252,6 @@ struct ContentView: View {
         .background(Color(uiColor: .secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 14))
     }
-
-    // MARK: - 5. Форма зворотного зв'язку (TextField + Button + Модифікатори)
 
     private var contactFormSection: some View {
         VStack(alignment: .leading, spacing: 12) {
