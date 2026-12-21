@@ -25,8 +25,6 @@ struct ContentView: View {
         .background(Color(uiColor: .systemGroupedBackground))
     }
 
-    // MARK: - 1. Шапка профілю (ZStack + Visual Effects + Transform)
-
     private var headerSection: some View {
         ZStack(alignment: .bottom) {
             ZStack {
