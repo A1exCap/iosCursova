@@ -323,7 +323,7 @@
 
 /* Begin XCConfigurationList section */
 		A6AA00010001000100000001 /* Build configuration list for PBXProject "Lab6_LocalStorage" */ = {
-			isa = PBXConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				A6BC00010001000100000001 /* Debug */,
 				A6BC00010001000100000002 /* Release */,
@@ -332,7 +332,7 @@
 			defaultConfigurationName = Release;
 		};
 		A6AA00010001000100000002 /* Build configuration list for PBXNativeTarget "Lab6_LocalStorage" */ = {
-			isa = PBXConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				A6BC00010001000100000003 /* Debug */,
 				A6BC00010001000100000004 /* Release */,

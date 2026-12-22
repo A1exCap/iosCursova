@@ -10,7 +10,6 @@
 		A3BF00010001000100000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000001 /* AppDelegate.swift */; };
 		A3BF00010001000100000002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000002 /* SceneDelegate.swift */; };
 		A3BF00010001000100000003 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000003 /* ViewController.swift */; };
-		A3BF00010001000100000004 /* UserQuestionnaire.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000004 /* UserQuestionnaire.swift */; };
 		A3BF00010001000100000005 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000005 /* Main.storyboard */; };
 		A3BF00010001000100000006 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A3F000010001000100000006 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -19,7 +18,6 @@
 		A3F000010001000100000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppDelegate.swift"; sourceTree = "<group>"; };
 		A3F000010001000100000002 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SceneDelegate.swift"; sourceTree = "<group>"; };
 		A3F000010001000100000003 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ViewController.swift"; sourceTree = "<group>"; };
-		A3F000010001000100000004 /* UserQuestionnaire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UserQuestionnaire.swift"; sourceTree = "<group>"; };
 		A3F000010001000100000005 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Main.storyboard"; sourceTree = "<group>"; };
 		A3F000010001000100000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A3F000010001000100000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -56,7 +54,6 @@
 		A3C000010001000100000003 /* Lab3_Storyboards */ = {
 			isa = PBXGroup;
 			children = (
-				A3C000010001000100000004 /* Models */,
 				A3F000010001000100000001 /* AppDelegate.swift */,
 				A3F000010001000100000002 /* SceneDelegate.swift */,
 				A3F000010001000100000003 /* ViewController.swift */,
@@ -65,14 +62,6 @@
 				A3F000010001000100000007 /* Info.plist */,
 			);
 			path = "Lab3_Storyboards";
-			sourceTree = "<group>";
-		};
-		A3C000010001000100000004 /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				A3F000010001000100000004 /* UserQuestionnaire.swift */,
-			);
-			path = "Models";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -149,7 +138,6 @@
 				A3BF00010001000100000001 /* AppDelegate.swift in Sources */,
 				A3BF00010001000100000002 /* SceneDelegate.swift in Sources */,
 				A3BF00010001000100000003 /* ViewController.swift in Sources */,
-				A3BF00010001000100000004 /* UserQuestionnaire.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -243,7 +231,7 @@
 
 /* Begin XCConfigurationList section */
 		A3AA00010001000100000001 /* Build configuration list for PBXProject "Lab3_Storyboards" */ = {
-			isa = PBXConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				A3BC00010001000100000001 /* Debug */,
 				A3BC00010001000100000002 /* Release */,
@@ -252,7 +240,7 @@
 			defaultConfigurationName = Release;
 		};
 		A3AA00010001000100000002 /* Build configuration list for PBXNativeTarget "Lab3_Storyboards" */ = {
-			isa = PBXConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				A3BC00010001000100000003 /* Debug */,
 				A3BC00010001000100000004 /* Release */,

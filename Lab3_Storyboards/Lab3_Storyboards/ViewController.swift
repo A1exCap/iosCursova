@@ -1,7 +1,54 @@
 import UIKit
 
-/// Головний контролер анкети користувача (Лабораторна робота №3).
-/// Підключений до `Main.storyboard` через IBOutlet та IBAction.
+/// Клас моделі анкети користувача (Лабораторна робота №3).
+/// Зберігає всі поля форми та формує текстовий вивід для консолі Xcode.
+final class UserQuestionnaire {
+    var fullName: String
+    var email: String
+    var experienceSummary: String
+    var specialization: String
+    var hasProgrammingExperience: Bool
+    var agreesToTerms: Bool
+    var submittedAt: Date
+
+    init(
+        fullName: String,
+        email: String,
+        experienceSummary: String,
+        specialization: String,
+        hasProgrammingExperience: Bool,
+        agreesToTerms: Bool,
+        submittedAt: Date = Date()
+    ) {
+        self.fullName = fullName
+        self.email = email
+        self.experienceSummary = experienceSummary
+        self.specialization = specialization
+        self.hasProgrammingExperience = hasProgrammingExperience
+        self.agreesToTerms = agreesToTerms
+        self.submittedAt = submittedAt
+    }
+
+    func formattedSummary() -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "dd.MM.yyyy HH:mm:ss"
+        let formattedDate = formatter.string(from: submittedAt)
+
+        return """
+        === АНКЕТА КОРИСТУВАЧА ===
+        ПІБ: \(fullName)
+        Email: \(email)
+        Досвід / коментар: \(experienceSummary)
+        Спеціалізація: \(specialization)
+        Має досвід у розробці: \(hasProgrammingExperience ? "Так" : "Ні")
+        Згода з умовами анкети: \(agreesToTerms ? "Так" : "Ні")
+        Час збереження: \(formattedDate)
+        ===========================
+        """
+    }
+}
+
+/// Головний контролер анкети користувача, підключений до `Main.storyboard`.
 class ViewController: UIViewController {
 
     // MARK: - IBOutlets (зв'язки з елементами Storyboard)
@@ -100,7 +147,7 @@ class ViewController: UIViewController {
         )
     }
 
-    // MARK: - Дії (IBActions)
+    // MARK: - Дія кнопки (IBAction)
 
     @IBAction func submitButtonTapped(_ sender: UIButton) {
         view.endEditing(true)
@@ -110,7 +157,6 @@ class ViewController: UIViewController {
         let experienceText = sanitizedInput(experienceTextField.text, fallback: "Без коментаря")
         let specialization = specializationOptions[selectedSpecializationIndex]
 
-        // Заповнюємо поля екземпляра класу UserQuestionnaire
         let questionnaire = UserQuestionnaire(
             fullName: fullName,
             email: email,
@@ -121,7 +167,6 @@ class ViewController: UIViewController {
         )
         savedQuestionnaire = questionnaire
 
-        // Вивід у консоль Xcode та оновлення картки результату на екрані
         let summary = questionnaire.formattedSummary()
         print(summary)
 

@@ -1,7 +1,7 @@
 # Звіт до Лабораторної роботи №3
 **Тема:** Побудова базового UI за допомогою Storyboards  
 **Студент:** Мулька Олексій Андрійович, група ІПЗ-31  
-**Заклад освіти:** Національний лісотехнічний університет України, Факультет комп'ютерних наук, Кафедра інженерії програмного забезпечення  
+**Заклад освіти:** Національний лісотехнічний університет України, Кафедра інженерії програмного забезпечення  
 **Викладач:** Сало М. Ф.  
 **Середовище розробки:** Xcode, Swift, UIKit, Interface Builder (Storyboards)  
 
@@ -25,56 +25,13 @@
 3. Забезпечити адаптивну верстку для різних розмірів екранів iPhone/iPad у портретній та ландшафтній орієнтаціях.
 
 ## 3. Структура проєкту (`Lab3_Storyboards`)
-- `AppDelegate.swift` — конфігурація життєвого циклу додатку UIKit.
-- `SceneDelegate.swift` — керування вікном сцени та запуском `Main.storyboard`.
-- `Models/UserQuestionnaire.swift` — клас `UserQuestionnaire`, що зберігає всі поля анкети (`fullName`, `email`, `experienceSummary`, `specialization`, `hasProgrammingExperience`, `agreesToTerms`, `submittedAt`) та формує звіт методом `formattedSummary()`.
-- `ViewController.swift` — контролер анкети з `@IBOutlet`-посиланнями, `@IBAction` обробником кнопки та реалізацією `UIPickerViewDataSource`, `UIPickerViewDelegate`, `UITextFieldDelegate`.
+- `AppDelegate.swift` / `SceneDelegate.swift` — стандартний життєвий цикл UIKit-додатку та сцени для запуску `Main.storyboard`.
+- `ViewController.swift` — містить клас моделі `UserQuestionnaire` (з усіма полями анкети та методом `formattedSummary()`) і контролер `ViewController` з `@IBOutlet`-посиланнями, `@IBAction` обробником кнопки та реалізацією `UIPickerViewDataSource`, `UIPickerViewDelegate`, `UITextFieldDelegate`.
 - `Main.storyboard` — сцена анкети на базі `UIScrollView` (`contentLayoutGuide` / `frameLayoutGuide`), вертикальних і горизонтальних `UIStackView` та обмежень Auto Layout відносно `Safe Area`.
 - `Assets.xcassets/ProfileAvatar.imageset` — растровий ресурс зображення профілю (`1x`, `2x`, `3x`).
 
-## 4. Реалізація ключових механізмів
-
-### 4.1. Клас моделі анкети (`UserQuestionnaire.swift`)
-```swift
-final class UserQuestionnaire {
-    var fullName: String
-    var email: String
-    var experienceSummary: String
-    var specialization: String
-    var hasProgrammingExperience: Bool
-    var agreesToTerms: Bool
-    var submittedAt: Date
-    ...
-}
-```
-
-### 4.2. Обробка натискання кнопки (`ViewController.swift`)
-```swift
-@IBAction func submitButtonTapped(_ sender: UIButton) {
-    view.endEditing(true)
-
-    let questionnaire = UserQuestionnaire(
-        fullName: sanitizedInput(fullNameTextField.text, fallback: "Мулька Олексій Андрійович"),
-        email: sanitizedInput(emailTextField.text, fallback: "@A1ex47"),
-        experienceSummary: sanitizedInput(experienceTextField.text, fallback: "Без коментаря"),
-        specialization: specializationOptions[selectedSpecializationIndex],
-        hasProgrammingExperience: experienceSwitch.isOn,
-        agreesToTerms: termsSwitch.isOn
-    )
-    savedQuestionnaire = questionnaire
-
-    let summary = questionnaire.formattedSummary()
-    print(summary)
-    resultLabel.text = summary
-}
-```
-
-### 4.3. Адаптивність верстки (Auto Layout)
-- Кореневий `UIScrollView` прив'язаний до `Safe Area`, тому поля анкети не перекриваються вирізом екрана (`Dynamic Island` / `Notch`) чи індикатором Home у жодній орієнтації.
-- Вміст усередині `UIScrollView` згруповано у вертикальний `UIStackView`, ширина якого дорівнює ширині `frameLayoutGuide`. Це дозволяє формі автоматично підлаштовувати ширину на будь-якому iPhone/iPad та прокручуватись у ландшафтній орієнтації чи при відкритті екранної клавіатури.
-
-## 5. Скріншоти роботи програми
+## 4. Скріншоти роботи програми
 > *[Додайте скріншоти з Xcode Simulator у портретній і ландшафтній орієнтаціях та скріншот виводу анкети у консолі Xcode]*
 
-## 6. Висновки
-Під час виконання лабораторної роботи №3 створено UIKit-додаток на основі Storyboards. Реалізовано анкету користувача з усіма обов'язковими компонентами (`UIImageView`, `UITextField`, `UILabel`, `UISwitch`, `UIPickerView`, `UIButton`), зв'язано графічні елементи з контролером через `@IBOutlet` і `@IBAction`, описано модель `UserQuestionnaire` та налаштовано адаптивний інтерфейс за допомогою Auto Layout і `UIScrollView`.
+## 5. Висновки
+Під час виконання лабораторної роботи №3 створено UIKit-додаток на основі Storyboards. Реалізовано анкету користувача з усіма обов'язковими компонентами (`UIImageView`, `UITextField`, `UILabel`, `UISwitch`, `UIPickerView`, `UIButton`), зв'язано елементи з `ViewController` через `@IBOutlet` і `@IBAction`, описано клас `UserQuestionnaire` та налаштовано адаптивний інтерфейс через Auto Layout і `UIScrollView`.
