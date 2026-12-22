@@ -3,7 +3,6 @@ import SwiftUI
 
 /// Менеджер налаштувань вигляду додатку.
 /// Автоматично зберігає вибір користувача в `UserDefaults` і завантажує його при старті додатку.
-@MainActor
 final class AppearanceSettingsStore: ObservableObject {
     private enum StorageKeys {
         static let accentColor = "lab6_appearance_accent_color"

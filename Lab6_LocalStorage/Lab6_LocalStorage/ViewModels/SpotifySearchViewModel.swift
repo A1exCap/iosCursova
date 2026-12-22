@@ -3,7 +3,6 @@ import Foundation
 /// ViewModel каталогу Spotify для Лабораторної роботи №6.
 /// Автоматично зберігає останні результати пошуку в локальний JSON-файл через FileManager
 /// та підтримує завантаження даних із кешу при відсутності інтернету.
-@MainActor
 final class SpotifySearchViewModel: ObservableObject {
     @Published var searchQuery: String = "Daft Punk"
     @Published var selectedFilter: SpotifySearchFilter = .all
@@ -40,6 +39,7 @@ final class SpotifySearchViewModel: ObservableObject {
         tracks.isEmpty && albums.isEmpty && artists.isEmpty && playlists.isEmpty
     }
 
+    @MainActor
     func loadInitialIfNeeded() async {
         guard !hasPerformedInitialLoad else { return }
         hasPerformedInitialLoad = true
@@ -47,6 +47,7 @@ final class SpotifySearchViewModel: ObservableObject {
     }
 
     /// Виконує пошук через Spotify API і зберігає успішну відповідь у локальний файл.
+    @MainActor
     func performSearch() async {
         let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         let effectiveQuery = query.isEmpty ? "Daft Punk" : query
@@ -116,6 +117,7 @@ final class SpotifySearchViewModel: ObservableObject {
         }
     }
 
+    @MainActor
     func loadAlbumTracks(albumID: String) async -> [SpotifySimplifiedTrack] {
         do {
             return try await apiService.fetchAlbumTracks(albumID: albumID)
@@ -124,6 +126,7 @@ final class SpotifySearchViewModel: ObservableObject {
         }
     }
 
+    @MainActor
     func loadArtistAlbums(artistID: String) async -> [SpotifyAlbum] {
         do {
             return try await apiService.fetchArtistAlbums(artistID: artistID)
@@ -132,6 +135,7 @@ final class SpotifySearchViewModel: ObservableObject {
         }
     }
 
+    @MainActor
     func refreshAfterCredentialsChange() async {
         apiService.resetAuthToken()
         await performSearch()

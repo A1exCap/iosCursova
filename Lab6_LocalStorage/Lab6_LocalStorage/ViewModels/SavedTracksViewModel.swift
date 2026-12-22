@@ -1,7 +1,6 @@
 import Foundation
 
 /// ViewModel для управління збереженими треками у локальному JSON-файлі через FileManager.
-@MainActor
 final class SavedTracksViewModel: ObservableObject {
     @Published private(set) var favoriteTracks: [SpotifyTrack] = []
     @Published private(set) var storageDiagnostics: StorageDiagnostics

@@ -3,7 +3,6 @@ import UIKit
 
 /// ViewModel для управління дозволами на локальні нотифікації, таймером кожні N хвилин
 /// та резервною поведінкою додатку у випадку заборони сповіщень користувачем.
-@MainActor
 final class NotificationTimerViewModel: ObservableObject {
     private static let configStorageKey = "lab7_reminder_timer_configuration"
 
@@ -50,6 +49,7 @@ final class NotificationTimerViewModel: ObservableObject {
     }
 
     /// Оновлює статус дозволу (наприклад, під час запуску або після повернення з Налаштувань iOS).
+    @MainActor
     func refreshNotificationState() async {
         let currentPermission = await notificationService.fetchPermissionState()
         permissionState = currentPermission
@@ -68,6 +68,7 @@ final class NotificationTimerViewModel: ObservableObject {
     }
 
     /// Ініціює запит дозволу на сповіщення у користувача.
+    @MainActor
     func requestUserPermission() async {
         do {
             let granted = try await notificationService.requestAuthorization()
@@ -84,6 +85,7 @@ final class NotificationTimerViewModel: ObservableObject {
 
     /// Запускає періодичний таймер локальних сповіщень кожні N хвилин.
     /// У випадку заборони дозволу реалізує безпечний резервний сценарій поведінки.
+    @MainActor
     func startRepeatingTimer() async {
         let clampedMinutes = max(1, min(intervalMinutes, 180))
         if intervalMinutes != clampedMinutes {
@@ -130,6 +132,7 @@ final class NotificationTimerViewModel: ObservableObject {
     }
 
     /// Надсилає швидке тестове сповіщення через 5 секунд для перевірки під час захисту.
+    @MainActor
     func triggerQuickTestNotification() async {
         await refreshNotificationState()
 
