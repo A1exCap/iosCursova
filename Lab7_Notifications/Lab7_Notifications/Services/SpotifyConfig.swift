@@ -9,8 +9,8 @@ enum SpotifyConfig {
     private static let clientIDKey = "spotify_client_id"
     private static let clientSecretKey = "spotify_client_secret"
 
-    private static let defaultClientID = "850cef84054c427e8cb297556bd2890c"
-    private static let defaultClientSecret = "dcad3c077ed54cf091354ea1b6f3b555"
+    private static let defaultClientID = ""
+    private static let defaultClientSecret = ""
 
     static var clientID: String {
         get {
