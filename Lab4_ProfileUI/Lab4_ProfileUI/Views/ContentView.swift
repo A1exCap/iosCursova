@@ -312,17 +312,17 @@ struct ContentView: View {
                 .background(Color(uiColor: .tertiarySystemFill))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
 
-            HStack(spacing: 12) {
+            HStack(alignment: .center, spacing: 12) {
                 Button {
                     isSentBannerVisible = !visitorName.trimmingCharacters(in: .whitespaces).isEmpty
                 } label: {
                     Text("Надіслати")
-                        .fontWeight(.semibold)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
                         .foregroundColor(.white)
                         .background(Color.blue)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
 
                 Button {
@@ -332,12 +332,12 @@ struct ContentView: View {
                     isSentBannerVisible = false
                 } label: {
                     Text("Очистити")
-                        .fontWeight(.medium)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 12)
+                        .font(.headline.weight(.bold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
                         .foregroundColor(.red)
-                        .background(Color.red.opacity(0.1))
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .background(Color.red.opacity(0.14))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
             }
 

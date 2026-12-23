@@ -4,6 +4,20 @@ import SwiftUI
 struct SavedTracksView: View {
     @EnvironmentObject private var appearanceStore: AppearanceSettingsStore
     @EnvironmentObject private var savedTracksViewModel: SavedTracksViewModel
+    @State private var durationSortOrder: TrackDurationSortOrder = .asc
+
+    private var sortedFavorites: [SpotifyTrack] {
+        savedTracksViewModel.favoriteTracks.sorted { lhs, rhs in
+            let leftDuration = lhs.durationMs ?? 0
+            let rightDuration = rhs.durationMs ?? 0
+            switch durationSortOrder {
+            case .asc:
+                return leftDuration < rightDuration
+            case .desc:
+                return leftDuration > rightDuration
+            }
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -41,11 +55,23 @@ struct SavedTracksView: View {
                                 Text(savedTracksViewModel.storageDiagnostics.formattedTotalSize)
                                     .font(.subheadline.weight(.medium))
                             }
+                            HStack {
+                                Label("Сортування (тривалість)", systemImage: "arrow.up.arrow.down")
+                                    .foregroundColor(.secondary)
+                                Spacer()
+                                Picker("Сортування", selection: $durationSortOrder) {
+                                    ForEach(TrackDurationSortOrder.allCases) { order in
+                                        Text(order.rawValue).tag(order)
+                                    }
+                                }
+                                .pickerStyle(.segmented)
+                                .frame(width: 145)
+                            }
                         }
                         .listRowBackground(appearanceStore.backgroundTheme.cardBackgroundColor)
 
-                        Section("Збережені треки (\(savedTracksViewModel.favoriteTracks.count))") {
-                            ForEach(savedTracksViewModel.favoriteTracks) { track in
+                        Section("Збережені треки (\(sortedFavorites.count))") {
+                            ForEach(sortedFavorites) { track in
                                 NavigationLink {
                                     TrackDetailView(track: track)
                                 } label: {
@@ -75,7 +101,12 @@ struct SavedTracksView: View {
                                 }
                                 .listRowBackground(appearanceStore.backgroundTheme.cardBackgroundColor)
                             }
-                            .onDelete(perform: savedTracksViewModel.removeFavorites)
+                            .onDelete { offsets in
+                                let tracksToDelete = offsets.map { sortedFavorites[$0] }
+                                for track in tracksToDelete {
+                                    savedTracksViewModel.toggleFavorite(track)
+                                }
+                            }
                         }
                     }
                     .listStyle(.insetGrouped)

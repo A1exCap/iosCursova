@@ -30,6 +30,24 @@ struct SpotifyCatalogView: View {
                 .padding(.horizontal)
                 .padding(.vertical, 8)
 
+                HStack(spacing: 10) {
+                    Label("Тривалість треків:", systemImage: "arrow.up.arrow.down")
+                        .font(.caption.weight(.medium))
+                        .foregroundColor(.secondary)
+
+                    Spacer()
+
+                    Picker("Сортування", selection: $viewModel.durationSortOrder) {
+                        ForEach(TrackDurationSortOrder.allCases) { order in
+                            Text(order.rawValue).tag(order)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(width: 155)
+                }
+                .padding(.horizontal)
+                .padding(.bottom, 8)
+
                 if let banner = viewModel.cacheBannerText {
                     HStack(spacing: 8) {
                         Image(systemName: viewModel.isShowingOfflineCache ? "internaldrive" : "checkmark.icloud")
@@ -122,9 +140,9 @@ struct SpotifyCatalogView: View {
             Spacer()
         } else {
             List {
-                if !viewModel.tracks.isEmpty {
-                    Section("Треки") {
-                        ForEach(viewModel.tracks) { track in
+                if !viewModel.sortedTracks.isEmpty {
+                    Section("Треки (\(viewModel.durationSortOrder.rawValue))") {
+                        ForEach(viewModel.sortedTracks) { track in
                             trackListRow(track)
                                 .listRowBackground(appearanceStore.backgroundTheme.cardBackgroundColor)
                         }

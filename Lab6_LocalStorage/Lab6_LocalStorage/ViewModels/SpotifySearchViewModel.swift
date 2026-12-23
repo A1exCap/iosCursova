@@ -1,11 +1,20 @@
 import Foundation
 
+/// Порядок сортування треків за тривалістю (ASC / DESC).
+enum TrackDurationSortOrder: String, CaseIterable, Identifiable {
+    case asc = "ASC ↑"
+    case desc = "DESC ↓"
+
+    var id: String { rawValue }
+}
+
 /// ViewModel каталогу Spotify для Лабораторної роботи №6.
 /// Автоматично зберігає останні результати пошуку в локальний JSON-файл через FileManager
 /// та підтримує завантаження даних із кешу при відсутності інтернету.
 final class SpotifySearchViewModel: ObservableObject {
     @Published var searchQuery: String = "Daft Punk"
     @Published var selectedFilter: SpotifySearchFilter = .all
+    @Published var durationSortOrder: TrackDurationSortOrder = .asc
 
     @Published private(set) var tracks: [SpotifyTrack] = []
     @Published private(set) var albums: [SpotifyAlbum] = []
@@ -37,6 +46,19 @@ final class SpotifySearchViewModel: ObservableObject {
 
     var isResultsEmpty: Bool {
         tracks.isEmpty && albums.isEmpty && artists.isEmpty && playlists.isEmpty
+    }
+
+    var sortedTracks: [SpotifyTrack] {
+        tracks.sorted { lhs, rhs in
+            let leftDuration = lhs.durationMs ?? 0
+            let rightDuration = rhs.durationMs ?? 0
+            switch durationSortOrder {
+            case .asc:
+                return leftDuration < rightDuration
+            case .desc:
+                return leftDuration > rightDuration
+            }
+        }
     }
 
     @MainActor
